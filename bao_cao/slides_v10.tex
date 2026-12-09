@@ -1,0 +1,514 @@
+% Slide trinh bay ban v10 -- theo ban phac thao tay cua nguoi dung (Ghi chu moi 2026-12-03).
+% Theme Madrid mau xanh navy.  Bien dich bang XeLaTeX.  Hinh: python code/ve_hinh_slide.py
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}   % font mac dinh cua beamer (Latin Modern Sans), giong slide Co so du lieu
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={.}, group-digits=integer}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\definecolor{chinh}{HTML}{003399}
+\colorlet{chinhnhat}{chinh!10}
+\definecolor{mo}{HTML}{595959}
+\setbeamercolor{structure}{fg=chinh}
+\setbeamercolor{palette primary}{bg=chinh, fg=white}
+\setbeamercolor{palette secondary}{bg=chinh!80!white, fg=white}
+\setbeamercolor{palette tertiary}{bg=chinh!60!black, fg=white}
+\setbeamercolor{frametitle}{bg=chinh, fg=white}
+\setbeamercolor{title}{bg=chinh, fg=white}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{block title}{bg=chinh, fg=white}
+\setbeamercolor{block body}{bg=chinhnhat}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\textbullet}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\graphicspath{{figures/}{figures/slide/}}
+
+% chan trang theo ban phac thao: MAT3334 | Cac mo hinh toan ung dung 2 | 2026 | so trang
+\setbeamercolor{footleft}{bg=chinh!60!black, fg=white}
+\setbeamercolor{footmid}{bg=chinh, fg=white}
+\setbeamercolor{footright}{bg=chinh!72!white, fg=white}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.3334\paperwidth,ht=2.6ex,dp=1.1ex,center]{footleft}MAT3334\end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.6ex,dp=1.1ex,center]{footmid}Các mô hình toán ứng dụng 2\end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.6ex,dp=1.1ex]{footright}%
+    \hfill2026\hfill\llap{\insertframenumber\,/\,\inserttotalframenumber\hspace{0.8em}}\end{beamercolorbox}}%
+  \vskip0pt}
+
+\newcommand{\nguon}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, text=mo, font=\footnotesize, inner sep=0pt]
+      at ([xshift=0.6cm, yshift=0.55cm]current page.south west) {Nguồn: #1};
+  \end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================
+% TRANG BIA
+\begin{frame}
+\vspace*{0.1cm}
+\begin{columns}[c]
+\begin{column}{0.18\textwidth}\centering\includegraphics[height=1.885cm]{logo_khtn}\end{column}
+\begin{column}{0.78\textwidth}
+{\color{chinh}\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG HÀ NỘI\\[0.15em]
+KHOA TOÁN -- CƠ -- TIN HỌC}
+\end{column}
+\end{columns}
+\vfill
+\begin{beamercolorbox}[rounded=true, shadow=true, center, sep=0.3cm]{title}
+{\large\bfseries Mô hình hóa sự tăng trưởng thể tích khối cầu đa bào\\[0.1em]
+hình thành từ tế bào nguyên bào sợi V79\\[0.1em] của chuột Hamster Trung Quốc}
+\end{beamercolorbox}
+\vfill
+\centering
+{\bfseries Các mô hình toán ứng dụng 2}\\[0.5em]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rl}
+  GVHD: & TS. Nguyễn Trọng Hiếu \\
+  Sinh viên: & Đinh Bảo Triết -- MSV: 23000164 \\
+\end{tabular}\\[0.5em]
+2026
+\vspace*{0.1cm}
+\end{frame}
+
+\begin{frame}{Nội dung}
+\tableofcontents
+\end{frame}
+
+% =====================================================================
+\section{Giới thiệu}
+
+\begin{frame}{Giới thiệu}
+Mô hình hóa tăng trưởng khối u là một trong những ứng dụng quan trọng của toán học trong lĩnh vực
+y sinh. Quá trình phát triển của khối u chịu ảnh hưởng của nhiều yếu tố như sự tăng sinh tế bào, sự
+khuếch tán oxy, chất dinh dưỡng và các giới hạn của môi trường vi mô. Việc xây dựng các mô hình
+toán học giúp mô tả định lượng động lực tăng trưởng và dự đoán diễn biến phát triển của khối u theo
+thời gian.
+
+\vspace{0.8em}
+Trong bài toán này, khối cầu đa bào hình thành từ tế bào nguyên bào sợi V79 được sử dụng để mô hình
+hóa sự thay đổi thể tích theo thời gian, nhằm mô tả động lực tăng trưởng và xác định các tham số đặc
+trưng. V79 không phải dòng tế bào ung thư; khối cầu V79 được dùng như một mô hình thực nghiệm của
+khối u rắn ở giai đoạn chưa có mạch máu.
+\end{frame}
+
+\begin{frame}{Mục tiêu}
+\begin{itemize}
+  \item Thiết lập ba mô hình tăng trưởng Logistic, Gompertz và Montroll.
+  \vspace{0.5em}
+  \item Ước lượng tham số từ dữ liệu V79 và so sánh mức độ phù hợp của các mô hình.
+  \vspace{0.5em}
+  \item Đánh giá độ bất định của các ước lượng và độ nhạy của nghiệm theo tham số.
+  \vspace{0.5em}
+  \item Triển khai mạng nơ-ron tích hợp thông tin vật lý\\
+        (Physics-Informed Neural Network, PINN).
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Cơ sở mô hình toán học}
+
+\begin{frame}{Cơ sở mô hình toán học}
+\textbf{Đặc điểm sinh học}
+\begin{itemize}
+  \item Khối cầu đa bào không có mạch máu, oxy và dinh dưỡng khuếch tán từ bề mặt vào bên trong.
+  \item Khi khối cầu lớn lên, vùng lõi có thể thiếu oxy và dinh dưỡng, khiến một số tế bào ngừng
+        phân chia hoặc hoại tử.
+  \item Do đó, tốc độ tăng trưởng có xu hướng giảm dần và thể tích tiến tới một giới hạn.
+\end{itemize}
+\vspace{0.6em}
+\textbf{Giả thiết mô hình hóa}
+\begin{itemize}
+  \item Chỉ xét tổng thể tích khối cầu $V(t)$, không mô hình hóa riêng từng tế bào.
+  \item Điều kiện nuôi cấy được xem là không đổi.
+  \item Thể tích biến thiên liên tục theo thời gian và tồn tại giới hạn tăng trưởng $C$.
+\end{itemize}
+\end{frame}
+
+% ---------- mot mo hinh mot slide ----------
+\begin{frame}{Mô hình tăng trưởng Logistic}
+Mô hình Logistic giả thiết tốc độ tăng trưởng riêng giảm tuyến tính theo thể tích hiện tại.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Phương trình vi phân}
+\[ \frac{dV(t)}{dt} = k\,V\left(1 - \frac{V}{C}\right) \]
+\vspace{-0.3em}\centerline{với $V(0) = V_0$}
+\textbf{Nghiệm}
+\[ V(t) = \frac{C}{1 + \left(\dfrac{C}{V_0} - 1\right)e^{-kt}} \]
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Trong đó}\par\smallskip
+\begin{tabular}{@{}ll@{}}
+  $V(t)$ & thể tích tại thời điểm $t$ \\
+  $V_0$ & thể tích ban đầu \\
+  $C$ & sức chứa tối đa \\
+  $k$ & hằng số tốc độ tăng trưởng \\
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình tăng trưởng Gompertz}
+Mô hình Gompertz giả thiết tốc độ tăng trưởng riêng suy giảm theo hàm mũ của thời gian.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Phương trình vi phân}
+\[ \frac{dV(t)}{dt} = k\,V\ln\frac{C}{V} \]
+\vspace{-0.3em}\centerline{với $V(0) = V_0$}
+\textbf{Nghiệm}
+\[ V(t) = C\exp\!\left[\ln\!\left(\frac{V_0}{C}\right)e^{-kt}\right] \]
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Trong đó}\par\smallskip
+\begin{tabular}{@{}ll@{}}
+  $V(t)$ & thể tích tại thời điểm $t$ \\
+  $V_0$ & thể tích ban đầu \\
+  $C$ & sức chứa tối đa \\
+  $k$ & hằng số tốc độ suy giảm tăng trưởng \\
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình tăng trưởng Montroll}
+Mô hình Montroll bổ sung tham số hình dạng $\theta$ quyết định tốc độ tăng trưởng riêng giảm sớm hay muộn:
+$\theta$ nhỏ thì $r$ giảm mạnh ngay khi khối cầu còn nhỏ, $\theta$ lớn thì $r$ gần như không đổi và chỉ
+giảm khi $V$ gần $C$. Vì vậy $\theta$ quyết định vị trí điểm uốn, tức đường chữ S lệch hay cân đối.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Phương trình vi phân}
+\[ \frac{dV(t)}{dt} = k\,V\left[1 - \left(\frac{V}{C}\right)^{\theta}\right] \]
+\vspace{-0.3em}\centerline{với $V(0) = V_0$}
+\textbf{Nghiệm}
+\[ V(t) = C\left[1 + \left(\left(\frac{C}{V_0}\right)^{\theta} - 1\right)e^{-\theta k t}\right]^{-1/\theta} \]
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Trong đó}\par\smallskip
+\begin{tabular}{@{}ll@{}}
+  $V(t)$ & thể tích tại thời điểm $t$ \\
+  $V_0$ & thể tích ban đầu \\
+  $C$ & sức chứa tối đa \\
+  $k$ & hằng số tốc độ tăng trưởng \\
+  $\theta$ & tham số hình dạng \\
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Phân tích định tính: điểm cân bằng}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\[ \frac{dV(t)}{dt} = 0 \;\Longleftrightarrow\; V = C \qquad (V > 0) \]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ll}
+  $0 < V < C$ & $dV/dt > 0$: thể tích tăng \\
+  $V > C$ & $dV/dt < 0$: thể tích giảm \\
+  $V = C$ & điểm cân bằng ổn định \\
+\end{tabular}\
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=4.2cm, y=2.0cm, >=stealth]
+  \draw[->] (-0.04,0) -- (1.32,0) node[right] {$V$};
+  \draw[->] (0,-0.45) -- (0,0.85) node[above] {$\dfrac{dV}{dt}$};
+  \draw[very thick, domain=0:1.25, samples=80] plot (\x, {2.6*\x*(1-\x)});
+  \draw[->, very thick] (0.12,0) -- (0.30,0);
+  \draw[->, very thick] (0.55,0) -- (0.78,0);
+  \draw[->, very thick] (1.25,0) -- (1.10,0);
+  \fill (1,0) circle (3pt);
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (1,-0.05) {$C$};
+  \node[font=\small] at (0.62,-0.98) {Đồ thị đường pha};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Phân tích định tính: điểm uốn}
+\centering
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+  \textbf{Logistic} & $\dfrac{d^2V}{dt^2} = k^2 V\,(1 - V/C)\,(1 - 2V/C) = 0$ & $\Rightarrow\ V^* = C/2$ \\
+  \textbf{Gompertz} & $\dfrac{d^2V}{dt^2} = k^2 V \ln\dfrac{C}{V}\Big(\ln\dfrac{C}{V} - 1\Big) = 0$ & $\Rightarrow\ V^* = C/e$ \\
+  \textbf{Montroll} & $\dfrac{d^2V}{dt^2} = k^2 V\big[1 - (\tfrac{V}{C})^{\theta}\big]\big[1 - (1+\theta)(\tfrac{V}{C})^{\theta}\big] = 0$ & $\Rightarrow\ V^* = C(1+\theta)^{-1/\theta}$ \\
+\end{tabular}
+\vspace{0.2em}
+\vspace{0.3em}
+\begin{tikzpicture}[x=0.42cm, y=1.9cm, >=stealth]
+  \draw[->] (0,0) -- (8.8,0) node[below] {$t$};
+  \draw[->] (0,0) -- (0,1.2) node[left] {$V$};
+  \draw[dashed] (0,1) -- (8.5,1) node[right] {$C$};
+  \draw[very thick, domain=0:8.5, samples=100] plot (\x, {1/(1+40*exp(-0.95*\x))});
+  \pgfmathsetmacro{\tu}{ln(40)/0.95}
+  \fill (\tu,0.5) circle (2.5pt);
+  \draw[dotted] (\tu,0) -- (\tu,0.5) -- (0,0.5) node[left] {$V^*$};
+  \node[below] at (\tu,0) {$t^*$};
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+\section{Dữ liệu và phương pháp}
+
+\begin{frame}{Dữ liệu}
+Bộ dữ liệu gồm 45 phép đo thể tích của một khối cầu đa bào V79, ghi nhận từ ngày 3,46 đến ngày 59,38.
+\begin{columns}[c]
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{s_du_lieu.pdf}\end{column}
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{s_du_lieu_log.pdf}\end{column}
+\end{columns}
+\vspace{0.2em}
+\[ t \leftarrow t - 3{,}46, \qquad V(t) \leftarrow \frac{V(t)}{V_{\max}}, \quad V_{\max} = 8{,}0993\ \text{mm}^3 \]
+\end{frame}
+
+\begin{frame}{Phương pháp: bình phương tối thiểu phi tuyến (NLS)}
+\[
+  \mathrm{RSS}(\beta) = \sum_{i=1}^{N}\big[V_i - V(t_i;\beta)\big]^2, \qquad
+  \hat\beta = \arg\min_{\beta}\ \mathrm{RSS}(\beta)
+\]
+\begin{itemize}
+  \item $\beta = (k, C)$ với Logistic, Gompertz; \ $\beta = (k, C, \theta)$ với Montroll; \ $V_0$ cố định.
+  \item Nghiệm phụ thuộc phi tuyến vào các tham số nên được giải bằng thuật toán lặp
+        Levenberg--Marquardt (\texttt{curve\_fit}, SciPy).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phương pháp: mạng nơ-ron tích hợp thông tin vật lý (PINN)}
+\begin{columns}[c]
+\begin{column}{0.47\textwidth}
+\begin{align*}
+  L_{\text{total}} &= L_{\text{data}} + \lambda\,L_{\text{phys}}, \qquad \lambda = 1 \\
+  L_{\text{data}}  &= \frac{1}{N}\sum_{i=1}^{N}\big[\hat V(t_i) - V_i\big]^2 \\
+  L_{\text{phys}}  &= \frac{1}{N}\sum_{j=1}^{N}\Big[\frac{d\hat V}{dt}(t_j) - f\big(\hat V(t_j)\big)\Big]^2
+\end{align*}
+$\lambda$: trọng số của thành phần vật lý
+\end{column}
+\begin{column}{0.51\textwidth}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\small,
+    nut/.style={circle, draw, minimum size=4.5mm, inner sep=0pt},
+    hop/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=9mm},
+    mui/.style={->, thick}, nhan/.style={font=\footnotesize, text=black!70}]
+  \node[nut] (t) at (0,0) {$t$};
+  \foreach \l/\x in {1/1.4,2/2.4,3/3.4}{
+    \foreach \j/\y in {1/1.2,2/0.4,3/-0.4,4/-1.2}{ \node[nut] (h\l\j) at (\x,\y) {}; }
+    \node at (\x,-1.7) {\rotatebox{90}{...}};
+  }
+  \foreach \j in {1,2,3,4}{ \draw[black!40] (t) -- (h1\j); }
+  \foreach \a in {1,2,3,4}{ \foreach \b in {1,2,3,4}{
+    \draw[black!25] (h1\a) -- (h2\b); \draw[black!25] (h2\a) -- (h3\b); } }
+  \node[nut, minimum size=7mm] (p) at (4.7,0) {$\hat V$};
+  \foreach \j in {1,2,3,4}{ \draw[black!40] (h3\j) -- (p); }
+  \node[nhan] at (2.4,1.85) {3 lớp ẩn $\times$ 50 nơ-ron, tanh};
+  \node[hop] (ld) at (7.0,1.0) {$L_{\text{data}}$};
+  \node[hop] (lp) at (7.0,-1.0) {$L_{\text{phys}}$};
+  \draw[mui] (p) -- (ld.west);
+  \draw[mui] (p) -- (lp.west);
+  \node[hop] (L) at (9.0,0) {$L_{\text{total}}$};
+  \draw[mui] (ld.east) -| (L.north);
+  \draw[mui] (lp.east) -| (L.south);
+  \draw[mui, dashed] (L.east) -- ++(0.35,0) |- (2.4,-2.75) -- (2.4,-2.05);
+  \node[nhan, fill=white, inner sep=1.5pt] at (6.0,-2.75) {Adam iteration};
+\end{tikzpicture}}\\[0.6em]
+{\small
+\begin{tabular}{@{}ll@{}}
+  Logistic: & $f(V) = k\,V\,(1 - V/C)$ \\
+  Gompertz: & $f(V) = k\,V\ln(C/V)$ \\
+  Montroll: & $f(V) = k\,V\,[1 - (V/C)^{\theta}]$ \\
+\end{tabular}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Các chỉ số đánh giá}
+\[
+  \mathrm{MSE} = \frac{1}{N}\sum_{i=1}^{N}\big[V_i - V(t_i)\big]^2 = \frac{\mathrm{RSS}}{N},
+  \qquad
+  \mathrm{RMSE} = \sqrt{\mathrm{MSE}}
+\]
+\vspace{0.4em}
+\[
+  \mathrm{AICc} = N\ln\frac{\mathrm{RSS}}{N} + 2K + \frac{2K(K+1)}{N-K-1}
+\]
+\begin{itemize}
+  \item $K$: số tham số, kể cả phương sai sai số đo ($K = 3$ hoặc $4$).
+  \item AICc đánh giá đồng thời:
+  \begin{itemize}
+    \item mức độ mô hình khớp với dữ liệu;
+    \item độ phức tạp của mô hình, tức số tham số.
+  \end{itemize}
+  \item AICc càng nhỏ, mô hình càng được ưu tiên.
+  \item AICc lớn hơn mô hình tốt nhất trên 10 đơn vị: mô hình gần như không được chọn.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Kết quả}
+
+\begin{frame}{Kết quả NLS}
+\begin{columns}[c]
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=0.92\textwidth]{s_nls.pdf}\\{\small Đường cong nghiệm}\end{column}
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=0.92\textwidth]{s_phan_du.pdf}\\{\small Đồ thị phần dư}\end{column}
+\end{columns}
+\vspace{0.3em}
+\centering
+\small
+\begin{tabular}{lcccccc}
+  \toprule
+  Mô hình & $k$ & $C$ & $\theta$ & MSE & RMSE & AICc \\
+  \midrule
+  Logistic & $0{,}3001$ & $0{,}8652$ & --- & $\num{4.32e-3}$ & $0{,}0657$ & $-\num{238.4}$ \\
+  Gompertz & $0{,}1071$ & $0{,}9484$ & --- & $\num{2.24e-3}$ & $0{,}0473$ & $-\num{268.0}$ \\
+  Montroll & $0{,}6815$ & $0{,}9171$ & $0{,}2042$ & $\num{1.90e-3}$ & $0{,}0436$ & $\mathbf{-\num{273.0}}$ \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Kết quả PINN}
+\begin{columns}[c]
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_pinn_logistic.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_pinn_gompertz.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_pinn_montroll.pdf}\end{column}
+\end{columns}
+\vspace{0.3em}
+\centering
+\small
+\begin{tabular}{lcccccc}
+  \toprule
+  Mô hình & $k$ & $C$ & $\theta$ & MSE ($L_{\text{data}}$) & RMSE & $L_{\text{phys}}$ \\
+  \midrule
+  Logistic & $0{,}2176$ & $0{,}9053$ & --- & $\num{6.53e-4}$ & $0{,}0256$ & $\num{2.87e-4}$ \\
+  Gompertz & $0{,}1366$ & $0{,}9356$ & --- & $\num{5.40e-4}$ & $0{,}0232$ & $\num{2.52e-4}$ \\
+  Montroll & $0{,}6919$ & $0{,}9124$ & $0{,}2647$ & $\num{8.11e-4}$ & $0{,}0285$ & $\num{2.41e-4}$ \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+% =====================================================================
+\section{Phân tích độ bất định và độ nhạy}
+
+\begin{frame}{Phân tích độ bất định}
+\textbf{Sử dụng mô phỏng Monte Carlo}
+\small
+\begin{enumerate}
+  \item \textbf{Ước lượng NLS:} xác định bộ tham số $\hat\beta$ và ma trận hiệp phương sai
+        \[ \mathrm{Cov}(\hat\beta) = \hat\sigma^2 (J^{\mathrm{T}} J)^{-1}, \qquad
+           \hat\sigma^2 = \frac{\mathrm{RSS}(\hat\beta)}{N - n_\beta}, \]
+        trong đó $N = 45$ là số điểm dữ liệu; $n_\beta$ là số tham số (Logistic, Gompertz: 2;
+        Montroll: 3); $J$ là ma trận Jacobian; RSS là tổng bình phương phần dư.
+  \item \textbf{Sinh mẫu tham số:} giả định bộ tham số ước lượng có phân phối chuẩn đa biến xấp xỉ
+        $\beta^{(b)} \sim \mathcal N\big(\hat\beta,\ \mathrm{Cov}(\hat\beta)\big)$.
+        Sinh $\num{10000}$ mẫu, loại các mẫu vi phạm điều kiện tham số dương.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Phân tích độ bất định: phân tán tham số Logistic và Gompertz}
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}\centering\includegraphics[width=\textwidth]{s_pt_kC_logistic.pdf}\end{column}
+\begin{column}{0.36\textwidth}\centering\includegraphics[width=\textwidth]{s_pt_kC_gompertz.pdf}\end{column}
+\end{columns}
+\vspace{0.4em}
+\begin{itemize}
+  \item Mỗi điểm là một mẫu tham số $(k, C)$; dấu $\times$ là ước lượng NLS; đường đen là elip tin cậy $95\%$.
+  \item Cả hai mô hình cho đám mây dạng elip nhỏ (tương quan $-0{,}36$ và $-0{,}73$):
+        $k$ và $C$ đều được xác định tốt.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phân tích độ bất định: phân tán tham số Montroll}
+\begin{columns}[c]
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_pt_kC.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_pt_ktheta.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_pt_Ctheta.pdf}\end{column}
+\end{columns}
+\vspace{0.4em}
+\begin{itemize}
+  \item Các mẫu $(k, \theta)$ gần như nằm trên một đường thẳng (tương quan $-0{,}998$), nên dữ liệu
+        chỉ xác định được tích $k\theta = 0{,}139 \pm 0{,}014$.
+  \item Các cặp có chứa $C$ tạo thành đám mây dạng elip với tương quan vừa phải ($0{,}57$ và $-0{,}61$),
+        nên $C$ được xác định tốt.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phân tích độ bất định: dải 95\% của nghiệm}
+\begin{columns}[c]
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_dai_logistic.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_dai_gompertz.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_dai_montroll.pdf}\end{column}
+\end{columns}
+\vspace{0.4em}
+\centering
+\small
+\begin{tabular}{lccc}
+  \toprule
+  Đại lượng & Logistic & Gompertz & Montroll \\
+  \midrule
+  Thời điểm $dV/dt$ cực đại (ngày) & $20{,}3$ \ $[19{,}5;\ 21{,}2]$ & $17{,}0$ \ $[16{,}2;\ 17{,}9]$ & $18{,}0$ \ $[17{,}1;\ 19{,}1]$ \\
+  Thời gian đạt $90\%$ sức chứa (ngày) & $27{,}6$ \ $[26{,}5;\ 28{,}8]$ & $38{,}0$ \ $[36{,}2;\ 40{,}0]$ & $34{,}1$ \ $[31{,}9;\ 37{,}8]$ \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Phân tích độ nhạy}
+\[ S_q(t) = \frac{q}{V(t)}\,\frac{\partial V(t)}{\partial q}
+   \qquad (q \text{ tăng } 1\% \;\Rightarrow\; V(t) \text{ thay đổi xấp xỉ } S_q(t)\%) \]
+\begin{columns}[c]
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_nhay3_logistic.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_nhay3_gompertz.pdf}\end{column}
+\begin{column}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{s_nhay3_montroll.pdf}\end{column}
+\end{columns}
+\vspace{0.3em}
+\begin{itemize}
+  \item Ở giai đoạn tăng nhanh, thể tích nhạy hơn với $k$; ở giai đoạn bão hòa, nhạy hơn với $C$.
+        Hai đường giao nhau vào khoảng ngày 27--28.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Ý nghĩa sinh học}
+
+\begin{frame}{Ý nghĩa sinh học}
+Các đại lượng dưới đây được diễn giải theo mô hình Gompertz, với mốc $t = 0$ là phép đo đầu tiên.
+\vspace{0.4em}
+\begin{itemize}
+  \item Sau mỗi khoảng $1/k \approx 9{,}3$ ngày, tốc độ tăng trưởng riêng giảm còn $1/e$ giá trị trước đó.
+  \item Tốc độ tăng thể tích đạt cực đại vào khoảng ngày thứ 17, khi thể tích đạt $C/e \approx 2{,}83$ mm³.
+  \item Khối cầu đạt $90\%$ sức chứa vào khoảng ngày thứ 38.
+  \item Thể tích khối cầu tiến dần tới sức chứa khoảng 7,68 mm³.
+  \item Montroll phù hợp nhất theo AICc, nhưng dữ liệu chỉ xác định được tích $k\theta$, không tách được riêng $k$ và $\theta$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tài liệu tham khảo}
+\small
+\begin{enumerate}
+  \item M. Marušić, Ž. Bajzer, J. P. Freyer, S. Vuk-Pavlović (1994). Analysis of growth of multicellular
+        tumour spheroids by mathematical models. \textit{Cell Proliferation}.
+  \item J. A. Rodrigues (2024). Using Physics-Informed Neural Networks (PINNs) for tumor cell growth
+        modeling. \textit{Mathematics}.
+  \item B. Pal và cs. (2026). Mathematical modeling of Gompertz cancer cell dynamics using real
+        data-driven physics informed neural networks. \textit{Mathematics in Medical and Life Sciences}.
+  \item M. Raissi, P. Perdikaris, G. E. Karniadakis (2019). Physics-informed neural networks.
+        \textit{Journal of Computational Physics}, 378, 686--707.
+  \item L. Lu, X. Meng, Z. Mao, G. E. Karniadakis (2021). DeepXDE: A deep learning library for solving
+        differential equations. \textit{SIAM Review}, 63(1), 208--228.
+  \item K. P. Burnham, D. R. Anderson (2002). \textit{Model Selection and Multimodel Inference}. Springer.
+  \item B. Gompertz (1825). \textit{Philosophical Transactions of the Royal Society of London}.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[plain]
+\centering
+\vfill
+{\LARGE\bfseries\color{chinh} Cảm ơn thầy và các bạn đã lắng nghe!}
+\vfill
+\end{frame}
+
+\end{document}

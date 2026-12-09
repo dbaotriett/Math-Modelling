@@ -1,0 +1,1281 @@
+% =====================================================================
+%  BAO CAO v7 -- bam sat cau truc va ky hieu cua Pal et al. (2026), ban gian luoc de hieu
+%  Bien dich: XeLaTeX  +  Biber   (Overleaf: Menu > Compiler > XeLaTeX)
+%  Trinh tu:  xelatex -> biber -> xelatex -> xelatex
+%  Bang mau: TOI DA 3 MAU (Okabe-Ito) + den/xam trung tinh.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage{fontspec}
+\usepackage[vietnamese]{babel}
+\usepackage[top=3cm,bottom=3cm,left=3.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+% ---- Font: Times New Roman (chu) + STIX Two Math (toan), kieu Times chuan cua tap chi khoa hoc ----
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}   % Overleaf khong co Times New Roman: dung ban tuong duong
+\setmathfont{STIX Two Math}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[nottoc]{tocbibind}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}   % luon nap SAU hyperref
+
+\addbibresource{tailieu.bib}
+\graphicspath{{figures/}}
+\onehalfspacing
+\captionsetup{font=small,labelfont=bf}
+\sisetup{output-decimal-marker={,},group-separator={.},group-digits=integer}
+
+% ---- Ba mau duy nhat (Okabe-Ito, an toan voi nguoi mu mau) ----
+\definecolor{mauGom}{HTML}{0000FF}   % Gompertz
+\definecolor{mauLog}{HTML}{FF0000}   % Logistic
+\definecolor{mauMon}{HTML}{000000}   % Montroll
+\definecolor{xam}{HTML}{595959}      % trung tinh
+
+% ---- Moi truong dinh ly ----
+\theoremstyle{definition}
+\newtheorem{gthiet}{Giả thiết}[chapter]
+\theoremstyle{plain}
+\newtheorem{menhde}{Mệnh đề}[chapter]
+\theoremstyle{remark}
+\newtheorem{nxet}{Nhận xét}[chapter]
+
+% ---- Ten tham chieu tieng Viet cho cleveref ----
+\crefname{equation}{phương trình}{phương trình}
+\Crefname{equation}{Phương trình}{Phương trình}
+\crefname{table}{bảng}{bảng}
+\Crefname{table}{Bảng}{Bảng}
+\crefname{figure}{hình}{hình}
+\Crefname{figure}{Hình}{Hình}
+\crefname{chapter}{chương}{chương}
+\Crefname{chapter}{Chương}{Chương}
+\crefname{section}{mục}{mục}
+\Crefname{section}{Mục}{Mục}
+\crefname{subsection}{mục}{mục}
+\Crefname{subsection}{Mục}{Mục}
+\crefname{appendix}{phụ lục}{phụ lục}
+\Crefname{appendix}{Phụ lục}{Phụ lục}
+\newcommand{\crefpairconjunction}{ và }
+\newcommand{\crefmiddleconjunction}{, }
+\newcommand{\creflastconjunction}{ và }
+\newcommand{\crefrangeconjunction}{--}
+% ---- biblatex khong ho tro tieng Viet: dung bo chuoi english, doi cac tu noi ----
+\DefineBibliographyStrings{vietnamese}{and={và}, andothers={và cộng sự}, in={Trong:},
+  page={tr\adddot}, pages={tr\adddot}}
+\setcounter{biburlnumpenalty}{9000}\setcounter{biburlucpenalty}{9000}\setcounter{biburllcpenalty}{9000}
+\crefname{gthiet}{giả thiết}{giả thiết}
+\Crefname{gthiet}{Giả thiết}{Giả thiết}
+\crefname{menhde}{mệnh đề}{mệnh đề}
+\Crefname{menhde}{Mệnh đề}{Mệnh đề}
+\crefname{nxet}{nhận xét}{nhận xét}
+\Crefname{nxet}{Nhận xét}{Nhận xét}
+
+
+% ---- Thong tin de tai: SUA O DAY ----
+\newcommand{\linkgithub}{https://github.com/TEN-TAI-KHOAN/TEN-REPO}
+\newcommand{\tendetai}{Mô hình hóa sự tăng trưởng thể tích khối cầu đa bào\\
+  hình thành từ tế bào nguyên bào sợi V79\\ của chuột Hamster Trung Quốc}
+\newcommand{\sinhvien}{Đinh Bảo Triết}
+\newcommand{\masv}{23000164}
+\newcommand{\giangvien}{TS. Nguyễn Trọng Hiếu}
+\newcommand{\mahocphan}{MAT3334}
+\newcommand{\monhoc}{Các mô hình toán ứng dụng 2}
+\newcommand{\truong}{Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội}
+\newcommand{\khoa}{Khoa Toán -- Cơ -- Tin học}
+\newcommand{\namhoc}{Hà Nội, 2026}
+
+\begin{document}
+
+% =====================================================================
+\pagenumbering{gobble}
+
+% ---------------- BÌA NGOÀI ----------------
+\begin{titlepage}
+\setlength{\parindent}{0pt}%
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[black,line width=2.2pt]
+    ($(current page.north west)+(2.0cm,-1.6cm)$) rectangle ($(current page.south east)+(-1.5cm,1.6cm)$);
+  \draw[black,line width=0.6pt]
+    ($(current page.north west)+(2.2cm,-1.8cm)$) rectangle ($(current page.south east)+(-1.7cm,1.8cm)$);
+\end{tikzpicture}%
+\centering
+\setstretch{1.2}
+{\fontsize{14}{17}\selectfont ĐẠI HỌC QUỐC GIA HÀ NỘI\par}
+{\fontsize{14}{17}\selectfont\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\par}
+{\fontsize{13}{16}\selectfont\bfseries KHOA TOÁN -- CƠ -- TIN HỌC\par}
+\vspace{0.2cm}
+\rule[0.5ex]{2.6cm}{0.6pt}\enspace\textbullet\enspace\rule[0.5ex]{2.6cm}{0.6pt}\par
+\vspace{0.6cm}
+\includegraphics[width=5.46cm]{logo_khtn}\par
+\vspace{0.6cm}
+{\fontsize{16}{19}\selectfont\bfseries BÁO CÁO\par}
+{\fontsize{15}{18}\selectfont\bfseries CÁC MÔ HÌNH TOÁN ỨNG DỤNG 2\par}
+\vspace{0.1cm}
+{\fontsize{13}{16}\selectfont Mã học phần: \mahocphan\par}
+\vspace{0.8cm}
+{\fontsize{14}{17}\selectfont\bfseries ĐỀ TÀI\par}
+\vspace{0.2cm}
+{\fontsize{17}{22}\selectfont\bfseries \tendetai\par}
+\vspace{1.2cm}
+{\fontsize{13}{16}\selectfont\setstretch{1.35}%
+\begin{minipage}{9.2cm}
+  \raggedright
+  \textbf{Giảng viên hướng dẫn:} \giangvien\par
+  \vspace{0.25cm}
+  \textbf{Sinh viên thực hiện:} \sinhvien\par
+  \vspace{0.25cm}
+  \textbf{Mã sinh viên:} \masv\par
+\end{minipage}\par}
+\vfill
+{\fontsize{13}{16}\selectfont\itshape \namhoc\par}
+\vspace{0.6cm}
+\end{titlepage}
+
+% ---------------- BÌA LÓT ----------------
+\begin{titlepage}
+\centering
+{\large \truong\par}
+{\large \khoa\par}
+\vspace{2.0cm}
+{\Large\bfseries BÁO CÁO MÔN HỌC\par}
+{\large \monhoc{} (\mahocphan)\par}
+\vspace{1.4cm}
+{\Large\bfseries \tendetai \par}
+\vspace{2.0cm}
+\begin{tabular}{rl}
+Sinh viên thực hiện & \sinhvien \\[2pt]
+Mã sinh viên        & \masv \\[2pt]
+Giảng viên hướng dẫn& \giangvien \\
+\end{tabular}
+\vfill
+{\large \namhoc\par}
+\end{titlepage}
+
+% ---------------- LỜI CẢM ƠN ----------------
+\pagenumbering{roman}
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+
+Em xin gửi lời cảm ơn chân thành tới \giangvien, giảng viên học phần \monhoc, vì những bài giảng
+về quy trình mô hình hóa và các góp ý trong quá trình thực hiện báo cáo.
+
+Em cảm ơn các tác giả đã công bố bộ dữ liệu khối cầu đa bào V79
+\cite{marusic1994,rodrigues2024} và các tác giả của công trình \cite{pal2026}, nơi khung phương
+pháp PINN sử dụng trong báo cáo được kế thừa.
+
+Báo cáo không tránh khỏi thiếu sót; em mong nhận được ý kiến góp ý của thầy cô để hoàn thiện.
+
+% ---------------- MỤC LỤC & DANH MỤC ----------------
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ---------------- DANH MỤC TỪ VIẾT TẮT ----------------
+\chapter*{Danh mục từ viết tắt và ký hiệu}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt và ký hiệu}
+
+\section*{Từ viết tắt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Viết tắt} & \textbf{Nghĩa đầy đủ} \\
+\midrule
+AIC   & Akaike Information Criterion, tiêu chuẩn thông tin Akaike \\
+AICc  & AIC hiệu chỉnh cho cỡ mẫu nhỏ \\
+MSE   & Mean Squared Error, sai số bình phương trung bình \\
+NLS   & Nonlinear Least Squares, bình phương tối thiểu phi tuyến \\
+ODE   & Ordinary Differential Equation, phương trình vi phân thường \\
+PINN  & Physics-Informed Neural Network, mạng nơ-ron tích hợp thông tin vật lý \\
+RMSE  & Root Mean Squared Error, căn bậc hai của MSE \\
+RSS   & Residual Sum of Squares, tổng bình phương phần dư \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Ký hiệu}
+\begin{center}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+\textbf{Ký hiệu} & \textbf{Đơn vị} & \textbf{Ý nghĩa} \\
+\midrule
+$V$        & --- & Thể tích khối cầu; sau \cref{sec:tienxuly} là thể tích chuẩn hóa $V/V_{\max}$ \\
+$V_{\max}$ & $\si{\milli\meter\cubed}$ & Thể tích lớn nhất quan sát được, $V_{\max} = \num{8.0993}$ \\
+$V_0$      & --- & Thể tích chuẩn hóa ban đầu, $V_0 = 0{,}0158/8{,}0993 \approx 0{,}001951$ \\
+$t$        & ngày & Thời gian tính từ phép đo đầu tiên \\
+$r$        &  & Tốc độ tăng trưởng riêng, $r = V^{-1}\,dV/dt$ \\
+$k$        &  & Hằng số tốc độ của mô hình \\
+$C$        & --- & Sức chứa trên thang chuẩn hóa \\
+$C_{\text{raw}}$ & $\si{\milli\meter\cubed}$ & Sức chứa quy về đơn vị gốc, $C_{\text{raw}} = C\,V_{\max}$ \\
+$\theta$   & --- & Tham số hình dạng của mô hình Montroll \\
+$V^*$      & --- & Thể tích chuẩn hóa tại điểm uốn \\
+$f(V)$     &  & Tốc độ tăng trưởng (trên thang chuẩn hóa), vế phải của $dV/dt = f(V)$ \\
+$\hat V(t)$ & --- & Thể tích do mạng PINN dự đoán \\
+$L_{\text{data}}, L_{\text{phys}}, L_{\text{total}}$ & --- & Phần dữ liệu, phần vật lý và tổng hàm mất mát PINN \\
+$N$        & --- & Số phép đo ($N = 45$) \\
+$K$        & --- & Số tham số tính trong AICc \\
+$\lambda$  & --- & Trọng số của số hạng vật lý trong hàm mất mát PINN \\
+$N_r$      & --- & Số điểm collocation của PINN \\
+$S_q(t)$   & --- & Độ nhạy tương đối của nghiệm theo tham số $q$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Khối cầu đa bào là mô hình thực nghiệm của khối u rắn ở giai đoạn chưa có mạch máu. Thể tích của
+chúng tăng nhanh khi còn nhỏ, sau đó chậm dần và tiến tới một giới hạn, vì dinh dưỡng và oxy chỉ đi
+vào được qua bề mặt. Báo cáo này mô hình hóa quá trình tăng trưởng đó cho khối cầu hình thành từ tế
+bào nguyên bào sợi V79 của chuột Hamster Trung Quốc, dựa trên 45 phép đo thể tích.
+
+Xuất phát từ đặc điểm sinh học của khối cầu, báo cáo xây dựng mô hình Gompertz cùng hai mô hình so
+sánh là Logistic và Montroll, và phân tích các tính chất cơ bản của chúng. Theo khung phương pháp
+của \textcite{pal2026}, mạng nơ-ron tích hợp thông tin vật lý (PINN) được dùng để ước lượng tham số của mô
+hình Gompertz, rồi mở rộng cho Logistic và Montroll. Kết quả được so sánh với phương pháp bình
+phương tối thiểu phi tuyến (NLS) truyền thống.
+
+Theo tiêu chuẩn AICc, mô hình Montroll mô tả dữ liệu tốt nhất, Gompertz đứng thứ hai, còn Logistic
+không phù hợp. Trên chính 45 phép đo dùng để huấn luyện, PINN cho sai số khớp nhỏ hơn NLS, nhưng đường cong
+của nó khớp cả sai số đo, và hằng số tốc độ lệch khoảng $\SI{28}{\percent}$ so với NLS. Điều
+này cho thấy sai số khớp trên dữ liệu huấn luyện nhỏ hơn không đồng nghĩa với việc tham số được ước
+lượng chính xác hơn. Phân tích độ bất định bằng mô phỏng Monte Carlo cho thấy thời điểm tăng
+trưởng nhanh nhất và thời gian đạt $\SI{90}{\percent}$ sức chứa được xác định với sai lệch vài ngày;
+riêng với mô hình Montroll, dữ liệu chỉ xác định được tích $k\theta$. Phân tích độ nhạy cho thấy hằng
+số tốc độ chi phối giai đoạn tăng nhanh, còn sức chứa chi phối giai đoạn bão hòa.
+
+\medskip
+\noindent\textbf{Từ khóa:} khối cầu đa bào V79; mô hình Gompertz; mô hình Logistic; mô hình
+Montroll; mạng nơ-ron tích hợp thông tin vật lý; bình phương tối thiểu phi tuyến; phân tích độ nhạy; mô phỏng Monte Carlo.
+
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\chapter{Mở đầu}
+\label{ch:modau}
+
+\section{Bối cảnh nghiên cứu}
+
+Tăng trưởng khối u chịu ảnh hưởng của nhiều yếu tố như sự phân chia tế bào, lượng dinh dưỡng và
+oxy, không gian và sự tương tác giữa các tế bào. Mô hình hóa toán học giúp mô tả quá trình này một
+cách định lượng, ước lượng những đại lượng không đo trực tiếp được như tốc độ tăng trưởng hay kích
+thước tối đa, và dự báo diễn biến về sau.
+
+Để nghiên cứu tăng trưởng trong điều kiện kiểm soát được, người ta nuôi tế bào thành các
+\emph{khối cầu đa bào}. V79 là dòng tế bào nguyên bào sợi lấy từ phổi chuột Hamster Trung Quốc; khi
+nuôi ở dạng huyền phù, các tế bào kết tụ thành một khối cầu có thể tích tăng dần. Trong các công
+trình về mô hình hóa khối u, khối cầu này được dùng như một mô hình thực nghiệm cho khối u rắn ở giai
+đoạn chưa có mạch máu \cite{marusic1994,rodrigues2024,pal2026}, dù bản thân V79 không phải là dòng
+tế bào ung thư.
+
+\section{Vấn đề nghiên cứu}
+
+Các mô hình tăng trưởng cổ điển như Logistic, Gompertz và Montroll đều mô tả được dạng tăng trưởng
+``nhanh rồi chậm dần'', nhưng dựa trên những giả thiết khác nhau về cách tốc độ tăng chậm lại. Câu
+hỏi đặt ra là mô hình nào phù hợp nhất với dữ liệu V79. Bên cạnh đó, \textcite{pal2026} đã đề xuất
+dùng PINN \cite{raissi2019}, một kỹ thuật kết hợp mạng nơ-ron với phương trình vi phân, để ước lượng
+tham số của mô hình Gompertz trên chính bộ dữ liệu này. Tuy nhiên, công trình đó chưa so sánh trực
+tiếp tham số do PINN ước lượng với tham số do phương pháp truyền thống ước lượng trên cùng một mô
+hình.
+
+\section{Mục tiêu và cấu trúc báo cáo}
+
+Báo cáo có ba mục tiêu:
+\begin{itemize}
+  \item xây dựng các mô hình Gompertz, Logistic và Montroll từ đặc điểm sinh học của khối cầu, và
+        phân tích các tính chất cơ bản của chúng;
+  \item ước lượng tham số, chọn mô hình phù hợp nhất với dữ liệu V79, đồng thời đánh giá độ bất
+        định của ước lượng và độ nhạy của nghiệm theo tham số;
+  \item triển khai PINN theo \textcite{pal2026} và so sánh với phương pháp bình phương tối thiểu.
+\end{itemize}
+
+Báo cáo được tổ chức theo trình tự của một bài toán mô hình hóa. \Cref{ch:mohinh} xây dựng ba mô
+hình từ các giả thiết sinh học và phân tích định tính chúng. \Cref{ch:dulieu} mô tả dữ liệu, cách
+tiền xử lý và hai phương pháp ước lượng tham số là bình phương tối thiểu phi tuyến và PINN.
+\Cref{ch:ketqua} trình bày kết quả ước lượng, lựa chọn mô hình, phân tích độ bất định và phân tích
+độ nhạy. \Cref{ch:thaoluan} thảo luận ý nghĩa sinh học, nguyên nhân sai lệch của PINN, đối chiếu với
+công trình trước và các hạn chế, và \cref{ch:ketluan} kết luận.
+
+% =====================================================================
+\chapter{Mô hình toán học}
+\label{ch:mohinh}
+
+\section{Xây dựng phương trình tăng trưởng}
+\label{sec:giathiet}
+
+\paragraph{Đặc điểm của khối cầu.} Khối cầu đa bào không có mạch máu, nên dinh dưỡng và oxy chỉ
+khuếch tán vào qua bề mặt. Khi khối cầu còn nhỏ, hầu hết tế bào đều được cung cấp đủ và phân chia
+liên tục. Khi khối cầu lớn lên, phần lõi ngày càng thiếu dinh dưỡng và oxy, các tế bào ở đó ngừng
+phân chia và có thể hoại tử, chỉ còn lớp tế bào ngoài cùng tiếp tục sinh sản \cite{marusic1994}. Vì
+vậy khối cầu tăng trưởng chậm dần và cuối cùng dừng ở một kích thước giới hạn.
+
+\paragraph{Phương trình tổng quát.} Gọi $V(t)$ là thể tích khối cầu tại thời điểm $t$. Trong các phương trình mô hình và phần ước lượng
+tham số, $V$ được hiểu là thể tích đã chuẩn hóa theo \cref{sec:tienxuly}. Báo cáo chỉ
+theo dõi tổng thể tích, là đại lượng duy nhất được đo, và giả thiết môi trường nuôi cấy không đổi.
+Trong một khoảng thời gian ngắn, lượng thể tích tăng thêm tỉ lệ với thể tích hiện có, nên
+\begin{equation}
+  \frac{dV}{dt} = r\,V,
+  \label{eq:canbang}
+\end{equation}
+trong đó
+\begin{equation}
+  r = \frac{1}{V}\,\frac{dV}{dt}
+  \label{eq:r}
+\end{equation}
+là \emph{tốc độ tăng trưởng riêng}, tức lượng thể tích mà mỗi đơn vị thể tích sinh thêm trong một
+ngày. Trong toàn bộ báo cáo, thời gian $t$ được đo bằng ngày, và các tốc độ $r$, $k$
+được tính theo ngày.
+
+\paragraph{Mô hình tăng trưởng mũ.} Giả sử $r$ là một hằng số dương. Tách biến trong
+\cref{eq:canbang}:
+\[
+  \frac{dV}{V} = r\,dt.
+\]
+Lấy tích phân hai vế từ $0$ đến $t$:
+\[
+  \ln V(t) - \ln V_0 = r\,t.
+\]
+Suy ra nghiệm
+\begin{equation}
+  V(t) = V_0\,e^{rt}.
+  \label{eq:nghiem-mu}
+\end{equation}
+Theo mô hình này, thể tích tăng theo hàm mũ và tiến ra vô cùng khi $t \to \infty$. Điều đó không phù
+hợp với thực tế, vì như đã phân tích ở trên, khối cầu càng lớn thì tỉ lệ tế bào còn phân chia càng
+nhỏ. Do đó tốc độ tăng trưởng riêng không thể là hằng số mà phải giảm dần khi khối cầu lớn lên, tức
+$r = r(V)$.
+
+\paragraph{Sức chứa.} Khối cầu cũng không thể lớn mãi: đến một kích thước nào đó, lượng dinh dưỡng
+khuếch tán vào chỉ đủ nuôi lớp tế bào ngoài cùng và thể tích ngừng tăng. Kích thước đó được gọi là
+\emph{sức chứa}, ký hiệu $C$. Thể tích ngừng tăng tại $V = C$ có nghĩa là
+\[
+  r(C) = 0.
+\]
+Như vậy, tốc độ tăng trưởng riêng cần giảm dần từ một giá trị dương khi khối cầu còn nhỏ về $0$ khi
+khối cầu đạt sức chứa, và mọi mô hình trong báo cáo đều là phương trình vi phân dạng
+\begin{equation}
+  \frac{dV}{dt} = f(V), \qquad f(V) = r(V)\,V, \qquad V(0) = V_0,
+  \label{eq:dangchung}
+\end{equation}
+trong đó $f(V)$ là \emph{tốc độ tăng trưởng} (đơn vị thể tích trên ngày). Ba mô hình dưới đây ứng
+với ba cách khác nhau để $r(V)$ giảm về $0$.
+
+\section{Mô hình Gompertz}
+\label{sec:gompertz}
+
+Mô hình Gompertz \cite{gompertz1825} là mô hình chính trong \textcite{pal2026}. Mô hình xuất phát
+từ giả thiết rằng tỉ lệ tế bào còn phân chia giảm theo thời gian, mỗi ngày mất đi một tỉ lệ như
+nhau. Khi đó tốc độ tăng trưởng riêng giảm theo hàm mũ của thời gian:
+\[
+  r(t) = r_0\,e^{-kt},
+\]
+với $r_0$ là tốc độ tăng trưởng riêng ban đầu. Thay vào \cref{eq:canbang}:
+\[
+  \frac{d(\ln V)}{dt} = r_0\,e^{-kt}.
+\]
+Lấy tích phân hai vế từ $0$ đến $t$:
+\[
+  \ln V(t) = \ln V_0 + \frac{r_0}{k}\left(1 - e^{-kt}\right).
+\]
+Khi $t \to \infty$, $\ln V(t)$ tiến tới $\ln V_0 + r_0/k$. Giới hạn này chính là $\ln C$, nên
+\[
+  r_0 = k\ln\frac{C}{V_0}.
+\]
+Thay $r_0$ trở lại và dùng $\ln V_0 + r_0/k = \ln C$, ta được
+\[
+  \ln V(t) = \ln C - \frac{r_0}{k}\,e^{-kt}
+  \quad\Longrightarrow\quad
+  \ln\frac{C}{V(t)} = \frac{r_0\,e^{-kt}}{k} = \frac{r(t)}{k},
+\]
+tức tốc độ tăng trưởng riêng viết theo thể tích là
+\[
+  r(V) = k\ln\frac{C}{V}.
+\]
+Do đó mô hình Gompertz là phương trình vi phân
+\begin{equation}
+  \frac{dV}{dt} = k\,V\ln\frac{C}{V}, \qquad V(0) = V_0,
+  \label{eq:gompertz}
+\end{equation}
+với nghiệm giải tích
+\begin{equation}
+  V(t) = C\exp\!\left[\ln\!\left(\frac{V_0}{C}\right)e^{-kt}\right].
+  \label{eq:nghiem-gompertz}
+\end{equation}
+
+Mô hình có hai tham số. Sức chứa tối đa $C$ là thể tích lớn nhất mà khối cầu đạt được, phản ánh giới hạn về
+dinh dưỡng, oxy, không gian và sự tích tụ chất thải. Hằng số tốc độ suy giảm tăng trưởng $k$ cho biết tốc độ
+tăng trưởng riêng giảm nhanh đến đâu: sau mỗi khoảng thời gian $1/k$, tốc độ tăng trưởng riêng giảm
+còn $1/e$ giá trị trước đó.
+
+\section{Mô hình Logistic và mô hình Montroll}
+\label{sec:logistic}\label{sec:montroll}
+
+\paragraph{Mô hình Logistic.} Mô hình Logistic (Verhulst) giả thiết tốc độ tăng trưởng riêng giảm
+tuyến tính theo thể tích, từ giá trị $k$ khi khối cầu còn rất nhỏ về $0$ khi đạt sức chứa:
+\[
+  r(V) = k\left(1 - \frac{V}{C}\right).
+\]
+Mô hình Logistic là phương trình vi phân
+\begin{equation}
+  \frac{dV}{dt} = k\,V\left(1 - \frac{V}{C}\right), \qquad V(0) = V_0,
+  \label{eq:logistic}
+\end{equation}
+Tách biến và phân tích thành phân thức đơn giản,
+\[
+  \frac{dV}{V(1 - V/C)} = \left(\frac{1}{V} + \frac{1/C}{1 - V/C}\right)dV = k\,dt .
+\]
+Lấy tích phân hai vế từ $0$ đến $t$:
+\[
+  \ln\frac{V(t)}{C - V(t)} - \ln\frac{V_0}{C - V_0} = k\,t
+  \quad\Longrightarrow\quad
+  \frac{C - V(t)}{V(t)} = \left(\frac{C}{V_0} - 1\right)e^{-kt}.
+\]
+Giải theo $V(t)$ ta được nghiệm giải tích
+\begin{equation}
+  V(t) = \frac{C}{1 + \left(\dfrac{C}{V_0} - 1\right)e^{-kt}}.
+  \label{eq:nghiem-logistic}
+\end{equation}
+Ở đây $k$ là hằng số tốc độ tăng trưởng, bằng tốc độ tăng trưởng riêng khi khối cầu còn rất nhỏ.
+
+\paragraph{Mô hình Montroll.} Mô hình Montroll bổ sung một tham số hình dạng $\theta > 0$ để điều
+chỉnh cách tốc độ tăng trưởng riêng giảm:
+\[
+  r(V) = k\left[1 - \left(\frac{V}{C}\right)^{\theta}\right].
+\]
+Mô hình Montroll là phương trình vi phân
+\begin{equation}
+  \frac{dV}{dt} = k\,V\left[1 - \left(\frac{V}{C}\right)^{\theta}\right], \qquad V(0) = V_0,
+  \label{eq:montroll}
+\end{equation}
+Để giải phương trình này, đặt $u = (C/V)^{\theta}$. Khi đó
+\[
+  \frac{du}{dt} = -\theta\,\frac{u}{V}\,\frac{dV}{dt}
+  = -\theta k\,u\left(1 - \frac{1}{u}\right) = -\theta k\,(u - 1),
+\]
+là một phương trình tuyến tính với nghiệm $u(t) - 1 = (u_0 - 1)\,e^{-\theta k t}$, trong đó
+$u_0 = (C/V_0)^{\theta}$. Thay $V = C\,u^{-1/\theta}$ ta được nghiệm giải tích
+\begin{equation}
+  V(t) = C\left[1 + \left(\left(\frac{C}{V_0}\right)^{\theta} - 1\right)e^{-\theta k t}\right]^{-1/\theta}.
+  \label{eq:nghiem-montroll}
+\end{equation}
+Khi $\theta = 1$, mô hình Montroll trùng với mô hình Logistic. Khi $\theta \to 0^+$, ta có
+$(V/C)^\theta = e^{\theta\ln(V/C)} \approx 1 + \theta\ln(V/C)$, nên
+\[
+  k\,V\left[1 - \left(\frac{V}{C}\right)^{\theta}\right] \approx (k\theta)\,V\ln\frac{C}{V}.
+\]
+Do đó, nếu đồng thời tích $k\theta$ tiến tới một hằng số dương $k_G$, mô hình Montroll hội tụ về mô
+hình Gompertz với hằng số tốc độ $k_G$. Như vậy $\theta$ quyết định hình dạng đường cong, còn tích
+$k\theta$ đóng vai trò hằng số tốc độ khi so sánh với Gompertz.
+
+\section{Phân tích định tính}
+\label{sec:dinhtinh}
+
+Trước khi sử dụng dữ liệu, ta kiểm tra xem các mô hình có hành vi hợp lý về mặt sinh học hay không.
+Các tính chất sau đúng cho cả ba mô hình.
+
+\paragraph{Điểm cân bằng.} Điểm cân bằng là giá trị $V$ tại đó thể tích không thay đổi:
+\[
+  f(V) = 0.
+\]
+Cả ba mô hình đều có hai điểm cân bằng: $V = 0$, ứng với trạng thái không có khối cầu, và $V = C$,
+ứng với khối cầu đã đạt sức chứa. Vì phương trình chỉ có một biến, tính ổn định của mỗi điểm cân bằng
+được xác định bởi dấu của đạo hàm $f'(V)$ tại điểm đó: điểm cân bằng ổn định nếu $f' < 0$ và không
+ổn định nếu $f' > 0$.
+
+Tại $V = 0$, với mô hình Logistic và Montroll ta có
+\[
+  f'(0) = k > 0,
+\]
+còn với mô hình Gompertz, $f(V) = k\,V\ln(C/V)$ không xác định tại $V = 0$ nhưng $f(V) \to 0$ khi
+$V \to 0^+$, nên ta mở rộng liên tục bằng cách đặt $f(0) = 0$. Đạo hàm
+$f'(V) = k[\ln(C/V) - 1]$ tiến ra $+\infty$ khi $V \to 0^+$, nên không dùng được tiêu chuẩn đạo
+hàm; tuy nhiên $f(V) > 0$ trên khoảng $(0, C)$, nên mọi nghiệm xuất phát gần $0$ đều tăng và rời xa
+$0$. Do đó, với cả ba mô hình, $V = 0$ là điểm cân bằng không ổn định: với mọi thể tích ban đầu dương,
+khối cầu đều tăng trưởng. Khi $V$ còn nhỏ, mô hình Logistic và Montroll xấp xỉ mô hình mũ
+$V \approx V_0 e^{kt}$, phù hợp với giai đoạn đầu.
+
+Tại $V = C$, ta có
+\[
+  f'(C) = -k \ \ \text{(Logistic, Gompertz)}, \qquad f'(C) = -k\theta \ \ \text{(Montroll)}.
+\]
+Cả hai giá trị đều âm, nên sức chứa là điểm cân bằng ổn định: nếu thể tích bị lệch khỏi $C$, nó sẽ
+quay trở về $C$.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{tikzpicture}[x=6.5cm, y=2.6cm, >=stealth, font=\small]
+    \draw[->] (-0.04,0) -- (1.32,0) node[right] {$V$};
+    \draw[->] (0,-0.45) -- (0,0.85) node[above] {$f(V)$};
+    \draw[thick, domain=0:1.25, samples=80] plot (\x, {2.6*\x*(1-\x)});
+    \draw[->, very thick] (0.12,0) -- (0.30,0);
+    \draw[->, very thick] (0.55,0) -- (0.78,0);
+    \draw[->, very thick] (1.25,0) -- (1.10,0);
+    \draw[fill=white] (0,0) circle (2.2pt);
+    \fill (1,0) circle (2.2pt);
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (1,-0.04) {$C$};
+    \node[font=\footnotesize] at (0.5,-0.3) {$f > 0$: $V$ tăng};
+    \node[font=\footnotesize, align=center] at (1.17,0.25) {$f < 0$:\\ $V$ giảm};
+  \end{tikzpicture}
+  \caption{Đồ thị đường pha}
+  \label{fig:duongpha}
+\end{figure}
+
+\Cref{fig:duongpha} biểu diễn đồ thị đường pha của \cref{eq:dangchung}. Đường cong là đồ thị của
+$f(V)$, và các mũi tên trên trục hoành chỉ hướng thay đổi của $V$. Trên khoảng $(0, C)$ ta có
+$f > 0$ nên thể tích tăng; trên khoảng $(C, \infty)$ ta có $f < 0$ nên thể tích giảm. Điểm $V = 0$
+(vòng tròn rỗng) là điểm cân bằng không ổn định, còn $V = C$ (chấm đặc) là điểm cân bằng ổn định. Do
+đó, xuất phát từ một thể tích ban đầu nhỏ hơn $C$, thể tích luôn tăng và tiến dần tới $C$ mà không
+vượt qua, cũng không dao động.
+
+\paragraph{Điểm uốn.} Điểm uốn là thời điểm khối cầu tăng trưởng nhanh nhất. Đạo hàm hai vế của
+\cref{eq:dangchung} theo $t$ cho
+\[
+  \frac{d^2V}{dt^2} = f'(V)\,\frac{dV}{dt} = f'(V)\,f(V).
+\]
+Vì $f(V) > 0$ trên khoảng $(0, C)$, dấu của $d^2V/dt^2$ là dấu của $f'(V)$, nên điểm uốn của nghiệm
+ứng với đỉnh của đồ thị $f(V)$, tức nghiệm của phương trình $f'(V) = 0$. Với ba mô hình,
+\begin{align*}
+  f'_{\text{Logistic}}(V) &= k\left(1 - \frac{2V}{C}\right), \\
+  f'_{\text{Gompertz}}(V) &= k\left(\ln\frac{C}{V} - 1\right), \\
+  f'_{\text{Montroll}}(V) &= k\left[1 - (1+\theta)\left(\frac{V}{C}\right)^{\theta}\right],
+\end{align*}
+và cho các đạo hàm này bằng $0$ ta được vị trí điểm uốn:
+\begin{equation}
+  V^*_{\text{Logistic}} = \frac{C}{2}, \qquad
+  V^*_{\text{Gompertz}} = \frac{C}{e} \approx 0{,}368\,C, \qquad
+  V^*_{\text{Montroll}} = C\,(1+\theta)^{-1/\theta}.
+  \label{eq:uon}
+\end{equation}
+Đường cong Logistic đối xứng quanh điểm uốn tại $C/2$; đường cong Gompertz lệch, với điểm uốn sớm
+hơn tại khoảng $\SI{37}{\percent}$ sức chứa; đường cong Montroll nằm giữa hai mô hình trên khi
+$0 < \theta < 1$. Lưu ý rằng \textcite{pal2026} ghi điểm uốn của mô hình Montroll là
+$C\,\theta^{-1/\theta}$. Công thức này không đúng, vì với $\theta = 1$ (tức mô hình Logistic) nó cho
+$V^* = C$, trong khi điểm uốn đúng phải là $C/2$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h0_dinh_tinh_v7.pdf}
+  \caption{Nghiệm, tốc độ tăng trưởng riêng và tốc độ tăng trưởng của ba mô hình}
+  \label{fig:dinhtinh}
+\end{figure}
+
+\Cref{fig:dinhtinh} minh họa ba mô hình với các tham số chọn tùy ý ($C = 1$, $V_0 = 0{,}01$;
+Logistic $k = 0{,}3$; Gompertz $k = 0{,}1$; Montroll $k = 0{,}3$, $\theta = 0{,}3$). Hình (a) cho thấy
+nghiệm $V(t)$ của cả ba mô hình đều có dạng chữ S và tiến tới sức chứa $C$. Hình (b) cho thấy tốc
+độ tăng trưởng riêng $r(V)$ giảm về $0$ tại $C$; khác biệt chính giữa ba mô hình nằm ở giá trị của
+$r(V)$ khi $V$ còn nhỏ. Hình (c) biểu diễn tốc độ tăng trưởng $f(V)$, trong đó các vòng tròn đánh
+dấu điểm uốn $V^*$ của từng mô hình.
+
+% =====================================================================
+\chapter{Dữ liệu và phương pháp}
+\label{ch:dulieu}
+
+\section{Mô tả dữ liệu}
+\label{sec:dulieu}\label{sec:donvi}
+
+Bộ dữ liệu gồm $N = 45$ phép đo thể tích của một khối cầu đa bào V79, từ ngày $\num{3.46}$ đến ngày
+$\num{59.38}$. Thể tích tăng từ $\num{0.0158}$ ở phép đo đầu tiên lên giá trị lớn nhất
+$\num{8.0993}$ tại ngày $\num{45.39}$, và phép đo cuối là $\num{7.2268}$ (\cref{fig:dulieu}). Bộ số
+liệu có nguồn gốc từ \textcite{marusic1994}, được \textcite{rodrigues2024} trình bày dưới dạng bảng
+và được \textcite{pal2026} sử dụng lại; theo hai công trình này, thể tích có đơn vị
+$10^{9}\,\si{\micro\meter\cubed}$, tức $1\,\si{\milli\meter\cubed}$. \Cref{fig:dulieu}(a) biểu diễn dữ liệu trên thang tuyến tính, còn \cref{fig:dulieu}(b) biểu diễn
+trên thang logarit; trục thời gian trên hình đã được dời về phép đo đầu tiên (\cref{sec:tienxuly}). Dữ liệu cho thấy đúng các đặc điểm đã nêu ở \cref{sec:giathiet}: giai đoạn đầu
+tăng gần theo hàm mũ (đường gần thẳng trên thang logarit), sau đó tăng chậm dần và chững lại.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h1_du_lieu_v7.pdf}
+  \caption{Dữ liệu thể tích khối cầu V79}
+  \label{fig:dulieu}
+\end{figure}
+
+\section{Tiền xử lý dữ liệu}
+\label{sec:tienxuly}
+
+Theo \textcite{pal2026}, gốc thời gian được dời về phép đo đầu tiên và thể tích được chia cho giá
+trị lớn nhất:
+\begin{equation}
+  t \leftarrow t - 3{,}46, \qquad V(t) \leftarrow \frac{V(t)}{V_{\max}}, \qquad
+  V_0 = \frac{\num{0.0158}}{\num{8.0993}} \approx \num{0.001951}.
+  \label{eq:chuanhoa}
+\end{equation}
+Để thuận tiện cho việc trình bày, từ đây trở đi ký hiệu $V(t)$ được dùng cho thể tích \emph{đã chuẩn
+hóa}; khi cần nói đến số đo thực nghiệm, báo cáo ghi rõ ``thể tích đo được'' và đơn
+vị gốc. Sau khi chuẩn hóa, $V$ nằm trong khoảng $(0;1]$, $V_0 = V(0)$ là thể tích chuẩn hóa ban đầu,
+và chuỗi đo kéo dài $\num{55.92}$ ngày. Các phương trình Gompertz, Logistic và Montroll giữ nguyên dạng
+trên thang chuẩn hóa, với $C$ là sức chứa chuẩn hóa. Sức chứa được đổi về đơn vị gốc bằng
+\begin{equation}
+  C_{\text{raw}} = C\,V_{\max}.
+  \label{eq:cgoc}
+\end{equation}
+
+\section{Ước lượng tham số và lựa chọn mô hình}
+\label{sec:nls}\label{sec:aicc}
+
+\paragraph{Bài toán ước lượng.} Để có cơ sở so sánh với PINN, tham số của ba mô hình được ước lượng
+bằng phương pháp bình phương tối thiểu phi tuyến (NLS). Gọi $\beta$ là bộ tham số cần tìm, với
+$\beta = (k, C)$ cho mô hình Logistic và Gompertz, $\beta = (k, C, \theta)$ cho mô hình Montroll, còn
+$V_0$ được cố định bằng phép đo đầu tiên. Ký hiệu $V(t;\beta)$ là nghiệm giải tích ứng với bộ tham số
+$\beta$ (\cref{eq:nghiem-gompertz,eq:nghiem-logistic,eq:nghiem-montroll}). Tổng bình phương sai lệch
+giữa nghiệm và dữ liệu là
+\begin{equation}
+  \mathrm{RSS}(\beta) = \sum_{i=1}^{N}\big[V_i - V(t_i;\beta)\big]^2 ,
+  \label{eq:rss}
+\end{equation}
+và ước lượng NLS là bộ tham số làm tổng này nhỏ nhất:
+\begin{equation}
+  \hat\beta = \arg\min_{\beta}\ \mathrm{RSS}(\beta).
+  \label{eq:nls}
+\end{equation}
+Đây cũng là cách \textcite{pal2026} dùng cho phần so sánh mô hình của họ.
+
+\paragraph{Cách giải.} Nghiệm $V(t;\beta)$ phụ thuộc phi tuyến vào các tham số, vì $k$, $C$, $\theta$
+nằm trong hàm mũ và hàm logarit. Do đó, khác với hồi quy tuyến tính, không có công thức tính trực
+tiếp $\hat\beta$, và bài toán \cref{eq:nls} được giải bằng phương pháp lặp: xuất phát từ một giá trị
+khởi tạo, ở mỗi bước các tham số được điều chỉnh theo hướng làm RSS giảm, cho đến khi RSS không giảm
+được nữa. Báo cáo dùng thuật toán Levenberg--Marquardt qua hàm \texttt{curve\_fit} của thư viện
+SciPy, với giá trị khởi tạo $(k, C) = (0{,}3;\ 1)$ cho Logistic, $(0{,}1;\ 1)$ cho Gompertz và
+$(k, C, \theta) = (0{,}5;\ 1;\ 0{,}5)$ cho Montroll. Để loại trừ khả năng dừng ở một cực tiểu địa
+phương, mỗi mô hình được khớp lại từ giá trị khởi tạo nhân với $0{,}3$ và với $3$; mọi lần khớp đều
+cho cùng một kết quả, sai khác dưới $10^{-4}$.
+
+\paragraph{Sai số chuẩn.} Độ chính xác của từng tham số được đánh giá bằng sai số chuẩn, tính từ ma
+trận hiệp phương sai xấp xỉ
+\begin{equation}
+  \widehat{\mathrm{Cov}}(\hat\beta) = \hat\sigma^2\,\big(J^\top J\big)^{-1}, \qquad
+  \hat\sigma^2 = \frac{\mathrm{RSS}(\hat\beta)}{N - n_\beta},
+  \label{eq:cov}
+\end{equation}
+trong đó $n_\beta$ là số tham số và $J$ là ma trận có phần tử
+$J_{ij} = \partial V(t_i;\hat\beta)/\partial\beta_j$. Ma trận $J$ cho biết nghiệm tại mỗi thời điểm
+đo thay đổi bao nhiêu khi tham số thứ $j$ thay đổi một lượng nhỏ, còn $\hat\sigma^2$ ước lượng độ lớn
+của sai số đo. Sai số chuẩn của mỗi tham số là căn bậc hai của phần tử tương ứng trên đường chéo của
+$\widehat{\mathrm{Cov}}(\hat\beta)$, và được ghi sau dấu $\pm$ trong các bảng kết quả. Một tham số ít
+ảnh hưởng đến hình dạng đường cong sẽ khó xác định từ dữ liệu, nên có sai số chuẩn lớn.
+
+Mô hình nhiều tham số hơn thường khớp tốt hơn, nên không thể chỉ so sánh RSS. Tiêu chuẩn AICc
+\cite{burnham2002} cộng thêm một khoản phạt theo số tham số:
+\begin{equation}
+  \mathrm{AICc} = N\ln\frac{\mathrm{RSS}}{N} + 2K + \frac{2K(K+1)}{N-K-1},
+  \label{eq:aicc}
+\end{equation}
+trong đó $K$ là số tham số (kể cả phương sai sai số đo): $K = 3$ với Logistic và Gompertz, $K = 4$
+với Montroll. AICc cân bằng giữa mức độ khớp dữ liệu và số tham số; AICc càng nhỏ thì mô hình càng được ưu tiên. Ngoài ra, sai số khớp được đo bằng
+\[
+  \mathrm{MSE} = \frac{\mathrm{RSS}}{N} = \frac{1}{N}\sum_{i=1}^{N}\big[V_i - V(t_i)\big]^2,
+  \qquad \mathrm{RMSE} = \sqrt{\mathrm{MSE}}.
+\]
+Giá trị tuyệt đối của AICc không có ý nghĩa riêng; chỉ phần chênh lệch AICc giữa một mô hình và mô
+hình có AICc nhỏ nhất mới được dùng để so sánh. Theo \textcite{burnham2002}, chênh lệch dưới $2$
+nghĩa là hai mô hình tương đương, từ $4$ đến $7$ nghĩa là mô hình kém hơn rõ rệt, và trên $10$ nghĩa
+là mô hình gần như không được lựa chọn.
+
+\section{Mạng nơ-ron tích hợp thông tin vật lý (PINN)}
+\label{sec:pinn-tongquan}
+
+Cách truyền thống để ước lượng tham số là khớp nghiệm giải tích với dữ liệu bằng phương pháp bình
+phương tối thiểu (\cref{sec:nls}). Mạng nơ-ron tích hợp thông tin vật lý (PINN) \cite{raissi2019} đi theo hướng
+khác: một mạng nơ-ron đóng vai trò nghiệm của phương trình vi phân, còn phương trình được đưa vào
+hàm mất mát. Ta ký hiệu $\hat V(t)$ là thể tích do mạng dự đoán. Các tham số $k$, $C$ (và $\theta$)
+được học đồng thời với trọng số của mạng.
+
+\begin{figure}[tbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\small,
+      nut/.style={circle, draw, minimum size=4.5mm, inner sep=0pt},
+      hop/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=9mm},
+      mui/.style={->, thick},
+      nhan/.style={font=\footnotesize, text=black!70}]
+    % mang no-ron
+    \node[nut] (t) at (0,0) {$t$};
+    \foreach \l/\x in {1/1.4,2/2.4,3/3.4}{
+      \foreach \j/\y in {1/1.2,2/0.4,3/-0.4,4/-1.2}{
+        \node[nut] (h\l\j) at (\x,\y) {};
+      }
+      \node at (\x,-1.7) {$\vdots$};
+    }
+    \foreach \j in {1,2,3,4}{ \draw[black!40] (t) -- (h1\j); }
+    \foreach \a in {1,2,3,4}{ \foreach \b in {1,2,3,4}{
+      \draw[black!25] (h1\a) -- (h2\b); \draw[black!25] (h2\a) -- (h3\b); } }
+    \node[nut, minimum size=7mm] (p) at (4.7,0) {$\hat V$};
+    \foreach \j in {1,2,3,4}{ \draw[black!40] (h3\j) -- (p); }
+    \node[nhan] at (2.4,1.85) {3 lớp ẩn $\times$ 50 nơ-ron, tanh};
+    % hai thanh phan ham mat mat
+    \node[hop] (ld) at (8.6,1.2)
+      {$\displaystyle L_{\text{data}} = \frac{1}{N}\sum_{i=1}^{N}\big[\hat V(t_i) - V_i\big]^2$};
+    \node[hop] (lp) at (8.6,-1.2)
+      {$\displaystyle L_{\text{phys}} = \frac{1}{N_r}\sum_{j=1}^{N_r}\Big[\frac{d\hat V}{dt}(t_j) - f\big(\hat V(t_j)\big)\Big]^2$};
+    \draw[mui] (p) -- (ld.west);
+    \draw[mui] (p) -- (lp.west);
+    \node[hop] (L) at (12.4,0) {$L_{\text{total}} = L_{\text{data}} + \lambda L_{\text{phys}}$};
+    \draw[mui] (ld.east) -| (L.north);
+    \draw[mui] (lp.east) -| (L.south);
+    % vong cap nhat
+    \draw[mui, dashed] (L.east) -- ++(0.35,0) |- (2.4,-2.75) -- (2.4,-2.05);
+    \node[nhan, fill=white, inner sep=1.5pt] at (8.0,-2.75)
+      {Adam iteration};
+  \end{tikzpicture}}
+  \caption{Sơ đồ PINN}
+  \label{fig:sodo-pinn}
+\end{figure}
+
+\Cref{fig:sodo-pinn} mô tả cấu trúc của PINN. Thời gian $t$ là đầu vào của mạng, gồm ba lớp ẩn, mỗi
+lớp 50 nơ-ron, và đầu ra là thể tích dự đoán $\hat V$. Đầu ra này được dùng để tính hai phần của hàm
+mất mát. Phần dữ liệu đo sai lệch giữa mạng và các phép đo:
+\begin{equation}
+  L_{\text{data}} = \frac{1}{N}\sum_{i=1}^{N}\big[\hat V(t_i) - V_i\big]^2 .
+  \label{eq:ldata}
+\end{equation}
+Phần vật lý đo mức độ mạng vi phạm phương trình vi phân tại $N_r$ điểm collocation $t_j$, tức các thời điểm được chọn trong miền thời gian để tính phần dư
+của phương trình:
+\begin{equation}
+  L_{\text{phys}} = \frac{1}{N_r}\sum_{j=1}^{N_r}\left[\frac{d\hat V}{dt}(t_j)
+  - f\big(\hat V(t_j)\big)\right]^2 ,
+  \label{eq:lphys}
+\end{equation}
+trong đó đạo hàm $d\hat V/dt$ được tính chính xác bằng vi phân tự động. Hàm mất mát tổng là
+\begin{equation}
+  L_{\text{total}} = L_{\text{data}} + \lambda\,L_{\text{phys}},
+  \label{eq:loss}
+\end{equation}
+với $\lambda = 1$ theo \textcite{pal2026}. Thuật toán Adam cập nhật đồng thời trọng số mạng và các
+tham số $k$, $C$, $\theta$ để làm nhỏ $L_{\text{total}}$.
+
+Cần lưu ý rằng phần vật lý chỉ \emph{phạt} chứ không \emph{cấm} việc vi phạm phương trình, nên đường
+cong học được nói chung không phải nghiệm chính xác của mô hình. Điểm này giúp giải thích các kết quả
+ở \cref{ch:ketqua}. Cấu hình cụ thể của PINN trong báo cáo được trình bày ở mục tiếp theo.
+
+\section{Cấu hình PINN và công cụ tính toán}
+\label{sec:pinn-cauhinh}\label{sec:congcu}
+
+PINN được cài đặt theo mô tả của \textcite{pal2026}: mạng có ba lớp ẩn, mỗi lớp 50 nơ-ron với hàm
+kích hoạt tanh; đầu vào là thời gian; mạng được huấn luyện bằng thuật toán Adam trong
+$\num{30000}$ vòng với tốc độ học $10^{-3}$; các tham số được khởi tạo $k = 0{,}1$ và $C = 1$. Do
+\textcite{pal2026} chỉ xây dựng PINN cho Gompertz, báo cáo dùng cùng cấu hình cho Logistic và
+Montroll, chỉ thay phương trình. \Cref{tab:cauhinh} đối chiếu cấu hình của báo cáo với bài báo gốc.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Cấu hình PINN}
+  \label{tab:cauhinh}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.0cm}}
+    \toprule
+    Thành phần & \textcite{pal2026} & Báo cáo này \\
+    \midrule
+    Thư viện & DeepXDE 1.5, TensorFlow 2.8 & DeepXDE 1.15.0, PyTorch 2.12 \\
+    Mạng & 3 lớp ẩn $\times$ 50 nơ-ron, tanh & như bên trái \\
+    Điều kiện ban đầu & đối tượng IC của DeepXDE, được tác giả mô tả là ràng buộc cứng & bảo đảm chính xác bằng biến đổi đầu ra \\
+    Điểm tính phần dư & 50 điểm collocation và điểm neo tại các thời điểm đo & 50 điểm collocation và 45 điểm neo tại các thời điểm đo \\
+    Dữ liệu huấn luyện & chia 70/15/15 & toàn bộ 45 điểm \\
+    Trọng số $\lambda$ & $1$ & $1$ \\
+    Khởi tạo & $k = 0{,}1$, $C = 1$ & $k = 0{,}1$, $C = 1$, $\theta = 0{,}5$ \\
+    Tối ưu & Adam, $\num{30000}$ vòng, tốc độ học $10^{-3}$ & như bên trái \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Có ba khác biệt chính so với bài báo gốc. Thứ nhất, báo cáo dùng thư viện DeepXDE với backend
+PyTorch thay vì TensorFlow. Thứ hai, \textcite{pal2026} áp điều kiện ban đầu qua đối tượng IC của DeepXDE; trong DeepXDE, đối
+tượng này được xử lý như một thành phần của hàm mất mát. Báo cáo bảo đảm điều kiện ban đầu chính xác
+bằng cách biến đổi đầu ra của mạng:
+\[
+  \hat V(t) = V_0\exp\!\left[\frac{t}{T}\,g(t)\right], \qquad T = 55{,}92 \text{ ngày},
+\]
+trong đó $g(t)$ là đầu ra của mạng trước khi biến đổi. Tại $t = 0$ ta có $\hat V(0) = V_0$, và
+$\hat V(t) > 0$ với mọi $t$. Các tham số được học dưới dạng logarit ($k = e^{a}$, $C = e^{b}$,
+$\theta = e^{c}$) để luôn dương. Phần dư của phương trình được tính tại 50 điểm collocation và 45
+điểm neo tại các thời điểm đo, tổng cộng 95 điểm. Thứ ba, báo cáo dùng toàn bộ 45 điểm để
+huấn luyện thay vì chia 70/15/15, để PINN và NLS được so sánh trên cùng một tập dữ liệu.
+
+Mọi tính toán được thực hiện bằng Python 3.11.9 với NumPy, SciPy 1.17.1, DeepXDE 1.15.0 \cite{deepxde} và PyTorch 2.12.0 trên CPU. Một lần chạy toàn bộ mất 443
+giây.
+
+% =====================================================================
+\chapter{Kết quả}
+\label{ch:ketqua}
+
+\section{Ước lượng tham số bằng NLS và lựa chọn mô hình}
+\label{sec:ketqua-nls}\label{sec:luachon}
+
+\Cref{tab:nls} trình bày tham số ước lượng bằng NLS trên thang chuẩn hóa; giá trị sau dấu $\pm$ là
+sai số chuẩn, và cột $C_{\text{raw}}$ là sức chứa đổi về đơn vị gốc theo \cref{eq:cgoc}.
+\Cref{fig:nls}(a) so sánh nghiệm giải tích của ba mô hình với dữ liệu, còn \cref{fig:nls}(b) biểu
+diễn phần dư $V_i - V(t_i)$ theo thời gian. Cả ba mô hình đều tái hiện được dạng chữ S, nhưng phần dư của chúng khác nhau. Phần dư của
+Logistic có dạng sóng: dương trong khoảng 20 ngày đầu, âm trong khoảng ngày 20--35, rồi chủ yếu
+dương sau ngày 35, cho thấy đường cong đối xứng của Logistic không mô tả đúng hình dạng của dữ liệu.
+Phần dư của Gompertz và Montroll phân tán quanh $0$ mà không có dạng rõ rệt.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Tham số ước lượng bằng NLS}
+  \label{tab:nls}
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Mô hình & $\hat k$ & $\hat C$ & $\hat\theta$ & $C_{\text{raw}}$ & RSS & RMSE \\
+    \midrule
+    Logistic & $0{,}3001\pm0{,}0062$ & $0{,}8652\pm0{,}0155$ & --- & $7{,}01$ & $0{,}1944$ & $0{,}0657$ \\
+    Gompertz & $0{,}1071\pm0{,}0027$ & $0{,}9484\pm0{,}0163$ & --- & $7{,}68$ & $0{,}1007$ & $0{,}0473$ \\
+    Montroll & $0{,}6815\pm0{,}2042$ & $0{,}9171\pm0{,}0166$ & $0{,}2042\pm0{,}0813$ & $7{,}43$ & $0{,}0854$ & $0{,}0436$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h4_nls_v7.pdf}
+  \caption{Nghiệm giải tích của ba mô hình và phần dư}
+  \label{fig:nls}
+\end{figure}
+
+\Cref{tab:aicc7} so sánh ba mô hình bằng AICc. Montroll có AICc nhỏ nhất. AICc của Gompertz cao
+hơn $5{,}0$ đơn vị, tức kém hơn rõ rệt nhưng vẫn là một mô hình chấp nhận được. AICc của Logistic
+cao hơn $34{,}6$ đơn vị, nên mô hình này gần như không được lựa chọn. Giá trị $\hat\theta = 0{,}204$ của Montroll
+nằm gần phía Gompertz ($\theta \to 0$) hơn phía Logistic ($\theta = 1$), nghĩa là dữ liệu V79 cần
+một đường cong lệch, có điểm uốn sớm, gần với Gompertz hơn. Theo \cref{sec:montroll}, đại lượng
+nên so sánh với $\hat k = 0{,}1071$ của Gompertz là tích $\hat k\hat\theta = 0{,}6815 \times 0{,}2042
+\approx 0{,}139$ của Montroll, chứ không phải bản thân $\hat k$. Cần lưu ý rằng AICc chỉ cho biết mô
+hình nào được ưu tiên nhất trong ba mô hình đang xét, dưới giả định về sai số đo đã nêu;
+nó không chứng minh Montroll là mô hình đúng về mặt sinh học.
+
+\begin{table}[tbp]
+  \centering
+  \caption{So sánh ba mô hình theo AICc}
+  \label{tab:aicc7}
+  \begin{tabular}{lccc}
+    \toprule
+    Mô hình & $K$ & RSS & AICc \\
+    \midrule
+    Montroll & 4 & $0{,}0854$ & $-\num{273.0}$ \\
+    Gompertz & 3 & $0{,}1007$ & $-\num{268.0}$ \\
+    Logistic & 3 & $0{,}1944$ & $-\num{238.4}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Kết quả ước lượng bằng PINN}
+\label{sec:ketqua-pinn}
+
+\Cref{fig:pinn} đặt đường cong PINN (nét đứt) cạnh nghiệm giải tích với tham số NLS (nét liền) cho
+mô hình Logistic (a), Gompertz (b) và Montroll (c); các vòng tròn rỗng là dữ liệu đo. Cả hai đều đi theo xu
+hướng chung của dữ liệu, nhưng đường cong NLS trơn, còn đường cong PINN dao động theo từng điểm đo,
+kể cả những điểm lệch khỏi xu hướng chung như quanh ngày 20 và ngày 42.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h5_pinn_nls_v7.pdf}
+  \caption{Đường cong PINN và nghiệm NLS}
+  \label{fig:pinn}
+\end{figure}
+
+\Cref{fig:loss} cho thấy diễn biến hai phần của hàm mất mát khi huấn luyện PINN Gompertz, được
+ghi lại sau mỗi $\num{5000}$ vòng lặp; trục tung dùng thang logarit cơ số 10. Phần dữ
+liệu giảm nhanh và ổn định quanh $\num{5.4e-4}$. Ngược lại, phần vật lý \emph{tăng} từ
+$\num{1.6e-6}$ lên khoảng $\num{2.5e-4}$ rồi giữ ở mức đó. Nói cách khác, để đi sát dữ liệu hơn,
+mạng đã chấp nhận vi phạm phương trình nhiều hơn.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{h6_loss_pinn_v7.pdf}
+  \caption{Lịch sử hàm mất mát của PINN Gompertz}
+  \label{fig:loss}
+\end{figure}
+
+Với mô hình Gompertz, PINN cho $\hat k = 0{,}137$ và sức chứa $C_{\text{raw}} = 7{,}58$, gần với giá
+trị $\hat k = 0{,}132$ và $\hat C = 7{,}52$ mà \textcite{pal2026} công bố.
+
+\section{So sánh PINN và NLS}
+\label{sec:sosanh}
+
+\Cref{tab:sosanh} đặt tham số và sai số của hai phương pháp cạnh nhau. Mọi giá trị được tính trên
+cùng 45 điểm đo, thang chuẩn hóa.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Tham số và sai số của NLS và PINN}
+  \label{tab:sosanh}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llccccccc}
+    \toprule
+    Mô hình & Phương pháp & $\hat k$ & $\hat C$ & $\hat\theta$ & $C_{\text{raw}}$ & MSE & RMSE & $L_{\text{phys}}$ \\
+    \midrule
+    Logistic & NLS  & $0{,}3001$ & $0{,}8652$ & --- & $7{,}01$ & $\num{4.32e-3}$ & $0{,}0657$ & --- \\
+             & PINN & $0{,}2176$ & $0{,}9053$ & --- & $7{,}33$ & $\num{6.53e-4}$ & $0{,}0256$ & $\num{2.87e-4}$ \\
+    \addlinespace
+    Gompertz & NLS  & $0{,}1071$ & $0{,}9484$ & --- & $7{,}68$ & $\num{2.24e-3}$ & $0{,}0473$ & --- \\
+             & PINN & $0{,}1366$ & $0{,}9356$ & --- & $7{,}58$ & $\num{5.40e-4}$ & $0{,}0232$ & $\num{2.52e-4}$ \\
+    \addlinespace
+    Montroll & NLS  & $0{,}6815$ & $0{,}9171$ & $0{,}2042$ & $7{,}43$ & $\num{1.90e-3}$ & $0{,}0436$ & --- \\
+             & PINN & $0{,}6919$ & $0{,}9124$ & $0{,}2647$ & $7{,}39$ & $\num{8.11e-4}$ & $0{,}0285$ & $\num{2.41e-4}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Có ba nhận xét chính. Thứ nhất, với cả ba mô hình, PINN có sai số MSE nhỏ hơn NLS từ khoảng 2 đến
+gần 7 lần. Đây là sai số trên chính 45 điểm dùng để huấn luyện, nên
+nó phản ánh khả năng khớp dữ liệu chứ không phải khả năng dự đoán; mạng có $\num{5251}$ trọng số,
+linh hoạt hơn nhiều so với nghiệm giải tích chỉ có 2 hoặc 3 tham số. Thứ hai, sức chứa $C$ của hai phương pháp gần nhau, sai
+khác dưới $\SI{5}{\percent}$. Thứ ba, hằng số tốc độ $k$ lại lệch khoảng $\SI{28}{\percent}$ ở
+Logistic và Gompertz, nhưng theo hai chiều ngược nhau: PINN cho $k$ nhỏ hơn NLS với Logistic và lớn
+hơn NLS với Gompertz. Ở Montroll, $k$ của hai phương pháp gần nhau nhưng $\theta$ lệch khoảng
+$\SI{30}{\percent}$. Như vậy, PINN khớp dữ liệu sát hơn nhưng không cho tham số giống NLS.
+
+\section{Phân tích độ bất định}
+\label{sec:batdinh}
+
+Các đại lượng sinh học suy ra từ tham số, như thời điểm tăng nhanh nhất, thời gian đạt
+$\SI{90}{\percent}$ sức chứa và sức chứa (được diễn giải ở \cref{sec:ynghia}), cũng chịu sai số của
+tham số ước lượng. Để đánh giá mức sai số này, báo cáo
+dùng mô phỏng Monte Carlo theo ba bước. Thứ nhất, lấy ước lượng $\hat\beta$ và ma trận hiệp phương
+sai $\widehat{\mathrm{Cov}}(\hat\beta)$ từ NLS (\cref{eq:cov}). Thứ hai, sinh $\num{10000}$ bộ tham
+số $\beta^{(b)}$ từ phân phối chuẩn $\mathcal N\big(\hat\beta,\ \widehat{\mathrm{Cov}}(\hat\beta)\big)$
+và loại bỏ các bộ có tham số không dương. Thứ ba, tính lại các đại lượng sinh học cho từng bộ tham số,
+rồi lấy phân vị $\SI{2.5}{\percent}$ và $\SI{97.5}{\percent}$ của các giá trị thu được làm khoảng bất
+định $\SI{95}{\percent}$ xấp xỉ.
+
+Với Logistic và Gompertz, hệ số tương quan giữa $\hat k$ và $\hat C$ lần lượt là $-0{,}36$ và $-0{,}73$;
+các mẫu tham số phân tán thành vùng hình elip nhỏ (\cref{fig:phantanLG}), nên cả hai tham số đều được
+xác định tốt. Trên hình, đường liền là elip tin cậy $\SI{95}{\percent}$, tức vùng chứa
+$\SI{95}{\percent}$ số mẫu của phân phối chuẩn tương ứng.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{h10_phan_tan_LG_v7.pdf}
+  \caption{Biểu đồ phân tán tham số $(k, C)$ của mô hình Logistic và Gompertz}
+  \label{fig:phantanLG}
+\end{figure}
+
+Với mô hình Montroll, cách làm này cần một điều chỉnh. Hệ số tương quan giữa $\hat k$ và $\hat\theta$
+suy ra từ $\widehat{\mathrm{Cov}}(\hat\beta)$ bằng $-0{,}998$: hai tham số này bù trừ nhau gần như hoàn
+toàn, nên dữ liệu chỉ xác định được tích của chúng, $k\theta = 0{,}139 \pm 0{,}014$ (sai số chuẩn tương
+đối khoảng $\SI{10}{\percent}$), chứ không xác định được riêng từng tham số. \Cref{fig:phantan} biểu
+diễn $\num{4000}$ bộ tham số sinh ngẫu nhiên từ phân phối chuẩn
+$\mathcal N\big(\hat\beta,\ \widehat{\mathrm{Cov}}(\hat\beta)\big)$ của mô hình Montroll theo từng cặp
+tham số; đường liền là elip tin cậy $\SI{95}{\percent}$, tức vùng chứa $\SI{95}{\percent}$ số mẫu của
+phân phối chuẩn đó. Các điểm $(k, \theta)$ gần như nằm trên một đường thẳng (hình b), trong khi các cặp có chứa
+$C$ phân tán thành vùng hình elip với tương quan vừa phải, lần lượt $0{,}57$ và $-0{,}61$ (hình a, c), nghĩa là sức chứa vẫn được xác
+định tốt. Tích $k\theta$ có ý nghĩa rõ
+ràng, vì $f'(C) = -k\theta$ (\cref{sec:dinhtinh}) cho biết nghiệm tiến về sức chứa nhanh đến đâu. Nếu
+sinh mẫu trực tiếp theo $(k, C, \theta)$, khoảng $\SI{39}{\percent}$ số đường cong thu được có RSS lớn
+hơn hai lần RSS của nghiệm NLS, tức là không còn khớp với dữ liệu, và các khoảng tính ra rộng hơn mức
+thực tế. Vì vậy, với Montroll, mô hình được khớp lại bằng NLS với bộ tham số $(k\theta, C, \theta)$,
+tức là coi tích $k\theta$ là một tham số và thay $k = (k\theta)/\theta$ vào \cref{eq:nghiem-montroll}.
+Phép đổi biến này không làm thay đổi đường cong khớp được và RSS, nhưng ma trận hiệp phương sai được
+tính trực tiếp theo $(k\theta, C, \theta)$ bằng \cref{eq:cov}. Các bộ tham số được sinh theo
+$(k\theta, C, \theta)$, rồi chia tích $k\theta$ cho $\theta$ để lấy lại $k$ trước khi tính các đại lượng
+sinh học; khi đó không
+có đường cong nào có RSS lớn hơn hai lần RSS của nghiệm NLS, giống như với Gompertz. Kết quả được trình
+bày trong \cref{tab:montecarlo}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h9_phan_tan_v7.pdf}
+  \caption{Biểu đồ phân tán các cặp tham số của mô hình Montroll}
+  \label{fig:phantan}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Khoảng bất định $\SI{95}{\percent}$ xấp xỉ của các đại lượng sinh học}
+  \label{tab:montecarlo}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Đại lượng & Logistic & Gompertz & Montroll \\
+    \midrule
+    Ngày tăng nhanh nhất & $\num{20.3}$ \ $[\num{19.5};\ \num{21.2}]$ & $\num{17.0}$ \ $[\num{16.2};\ \num{17.9}]$ & $\num{18.0}$ \ $[\num{17.1};\ \num{19.1}]$ \\
+    Ngày đạt $\SI{90}{\percent}$ sức chứa & $\num{27.6}$ \ $[\num{26.5};\ \num{28.8}]$ & $\num{38.0}$ \ $[\num{36.2};\ \num{40.0}]$ & $\num{34.1}$ \ $[\num{31.9};\ \num{37.8}]$ \\
+    Sức chứa $C_{\text{raw}}$ & $\num{7.01}$ \ $[\num{6.76};\ \num{7.25}]$ & $\num{7.68}$ \ $[\num{7.42};\ \num{7.94}]$ & $\num{7.43}$ \ $[\num{7.17};\ \num{7.69}]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ở cả hai mô hình, các khoảng đều hẹp so với độ dài chuỗi đo: thời điểm tăng nhanh nhất được xác định
+với sai lệch khoảng một ngày, và thời gian đạt $\SI{90}{\percent}$ sức chứa với sai lệch vài ngày. Như
+vậy, dù $k$ và $\theta$ của Montroll không xác định được riêng lẻ, đường cong tăng trưởng và các đặc
+trưng suy ra từ nó vẫn được dữ liệu xác định tốt. Hai mô hình cho thời điểm tăng nhanh nhất gần như
+trùng nhau, nhưng Montroll cho thời gian đạt $\SI{90}{\percent}$ sức chứa sớm hơn khoảng bốn ngày và sức
+chứa thấp hơn, phản ánh phần đuôi bão hòa sớm hơn của mô hình này. Báo cáo dùng Gompertz để diễn giải
+vì mỗi tham số của mô hình này đều được xác định và có ý nghĩa sinh học riêng, trong khi với Montroll chỉ
+tổ hợp $k\theta$ có ý nghĩa như vậy; đồng thời vẫn ghi nhận Montroll là mô hình phù hợp nhất với dữ liệu
+theo tiêu chuẩn AICc.
+
+Cũng từ các bộ tham số sinh ra như trên, tại mỗi thời điểm $t$ ta tính được $\num{10000}$ giá trị
+của nghiệm $V(t)$; lấy phân vị $\SI{2.5}{\percent}$ và $\SI{97.5}{\percent}$ tại từng thời điểm cho
+dải bất định $\SI{95}{\percent}$ của đường cong nghiệm (\cref{fig:daibatdinh}). Với Gompertz và
+Montroll, dải hẹp, có độ rộng trung bình lần lượt là $\num{0.038}$ và $\num{0.044}$ trên thang
+chuẩn hóa. Dải của Logistic cũng hẹp, rộng nhất là $\num{0.10}$ quanh ngày thứ 21, nhưng đường cong
+vẫn lệch có hệ thống khỏi dữ liệu ở giai đoạn đầu và giữa; như vậy, dải hẹp chỉ cho biết tham số được
+xác định tốt trong khuôn khổ mô hình, chứ không cho biết mô hình có phù hợp hay không. Cần lưu ý thêm
+rằng dải này chỉ phản ánh sai số của tham số, không bao gồm sai số đo, nên phần lớn các điểm dữ liệu
+nằm ngoài dải là điều bình thường.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h8_dai_bat_dinh_v7.pdf}
+  \caption{Dải bất định $\SI{95}{\percent}$ của đường cong nghiệm}
+  \label{fig:daibatdinh}
+\end{figure}
+
+\section{Phân tích độ nhạy}
+\label{sec:donhay}
+
+Phân tích độ nhạy cục bộ cho biết tham số nào chi phối nghiệm ở từng giai đoạn tăng trưởng. Với mỗi
+tham số $q$ (là $k$, $C$ hoặc $\theta$), độ nhạy tương đối của nghiệm được định nghĩa là
+\begin{equation}
+  S_q(t) = \frac{q}{V(t)}\,\frac{\partial V(t)}{\partial q},
+  \label{eq:donhay}
+\end{equation}
+tính tại bộ tham số NLS. Giá trị $S_q(t)$ cho biết khi $q$ tăng $\SI{1}{\percent}$ thì thể tích tại
+thời điểm $t$ tăng xấp xỉ $S_q(t)$ phần trăm. Đạo hàm riêng được tính bằng sai phân trung tâm.
+\Cref{fig:donhay} trình bày kết quả cho ba mô hình.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{h7_do_nhay_v7.pdf}
+  \caption{Độ nhạy tương đối của nghiệm theo tham số}
+  \label{fig:donhay}
+\end{figure}
+
+Cả ba mô hình có cùng một quy luật. Ở giai đoạn đầu và giai đoạn tăng nhanh, nghiệm nhạy nhất với $k$:
+độ nhạy $S_k$ đạt cực đại $\num{3.77}$ tại ngày $\num{15.8}$ với Logistic, $\num{2.28}$ tại ngày
+$\num{9.4}$ với Gompertz và $\num{2.64}$ tại ngày $\num{11.1}$ với Montroll. Chẳng hạn, với Gompertz,
+$k$ tăng $\SI{10}{\percent}$ làm thể tích quanh ngày thứ 9 tăng khoảng $\SI{24}{\percent}$. Sau đó $S_k$
+giảm dần về $0$, còn $S_C$ tăng dần về $1$, nghĩa là ở giai đoạn bão hòa thể tích tỉ lệ thuận với sức
+chứa. Hai đường cắt nhau vào khoảng ngày 27--28 ở cả ba mô hình; trước thời điểm này các phép đo chủ
+yếu mang thông tin về $k$, sau thời điểm này chủ yếu mang thông tin về $C$. Điều này giải thích vì sao
+cả $k$ và $C$ đều được ước lượng tốt: chuỗi đo bao phủ cả hai giai đoạn.
+
+Với Montroll, hai đường $S_k$ và $S_\theta$ có hình dạng gần như giống nhau và chỉ khác nhau về độ lớn,
+tức là tăng $k$ hay tăng $\theta$ đều làm nghiệm thay đổi theo cùng một kiểu. Do đó, sự thay đổi của
+nghiệm do tăng $k$ có thể được bù gần như hoàn toàn bằng cách giảm $\theta$. Đây là cách giải thích trực
+quan cho tương quan $-0{,}998$ giữa hai tham số và cho việc dữ liệu chỉ xác định được tích $k\theta$.
+
+% =====================================================================
+\chapter{Thảo luận}
+\label{ch:thaoluan}
+
+\section{Ý nghĩa sinh học của các tham số}
+\label{sec:ynghia}
+
+Mô hình Montroll mô tả dữ liệu tốt nhất, nhưng Gompertz chỉ kém hơn một chút, có ít tham số hơn, và
+có hằng số $k$ được ước lượng chính xác hơn nhiều (sai số chuẩn tương đối khoảng
+$\SI{2.5}{\percent}$, so với khoảng $\SI{30}{\percent}$ của Montroll). Vì vậy, giống như
+\textcite{pal2026}, báo cáo dùng mô hình Gompertz để diễn giải. \Cref{tab:sinhhoc} trình bày các đại
+lượng suy ra từ tham số NLS của mô hình này ($\hat k = 0{,}1071$, $\hat C = 0{,}9484$,
+$V_0 = 0{,}00195$), trong đó thời gian được tính từ phép đo đầu tiên.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Đại lượng sinh học suy ra từ mô hình Gompertz}
+  \label{tab:sinhhoc}
+  \begin{tabular}{llc}
+    \toprule
+    Đại lượng & Công thức & Giá trị \\
+    \midrule
+    Tốc độ tăng trưởng riêng ban đầu & $r_0 = k\ln(C/V_0)$ & $0{,}663$ \\
+    Thời gian nhân đôi xấp xỉ tại $t = 0$ & $\ln 2/r_0$ & $\num{1.05}$ ngày \\
+    Thời gian để $r$ giảm còn $1/e$ & $1/k$ & $\num{9.33}$ ngày \\
+    Thời điểm tăng nhanh nhất & $t^* = \frac{1}{k}\ln\!\big[\ln(C/V_0)\big]$ & ngày $\num{17.0}$ \\
+    Thể tích tại điểm uốn & $C_{\text{raw}}/e$ & $\SI{2.83}{\milli\meter\cubed}$ \\
+    Thời gian đạt $\SI{90}{\percent}$ sức chứa & $\ln\!\big[\ln(C/V_0)/\ln(1/0{,}9)\big]/k$ & $\num{38.0}$ ngày \\
+    Sức chứa & $C_{\text{raw}} = \hat C\,V_{\max}$ & $\SI{7.68}{\milli\meter\cubed}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Theo mô hình, khối cầu tăng nhanh nhất vào khoảng ngày thứ 17, khi thể tích đạt khoảng một phần ba
+sức chứa, và đạt $\SI{90}{\percent}$ sức chứa sau khoảng 38 ngày. Tốc độ tăng trưởng riêng giảm còn $1/e$
+giá trị trước đó sau mỗi khoảng 9 ngày, phản ánh sự thu hẹp dần của lớp tế bào còn phân chia. Sức
+chứa ước lượng vào khoảng $\SI{7.68}{\milli\meter\cubed}$. Cần lưu ý rằng mô hình Gompertz cho tốc độ tăng trưởng riêng ban đầu $r_0 = 0{,}663$,
+lớn hơn khoảng $\num{1.7}$ lần so với giá trị ước lượng trực tiếp từ dữ liệu (hồi quy tuyến tính
+$\ln V$ theo $t$ trên 10 phép đo đầu tiên cho hệ số góc $0{,}385$), vì tốc độ tăng trưởng
+riêng của mô hình tiến ra vô cùng khi khối cầu còn rất nhỏ. Các thời điểm ngày 17 và ngày 38 ở trên
+được tính từ phép đo đầu tiên.
+
+Sức chứa ước lượng $C_{\text{raw}} \approx \SI{7.68}{\milli\meter\cubed}$ nhỏ hơn thể tích lớn nhất quan sát được
+$V_{\max} = \SI{8.0993}{\milli\meter\cubed}$. Điều này không mâu thuẫn với ý nghĩa của $C$, vì $C$ là mức tiệm cận của
+đường cong mô hình chứ không phải giới hạn trên của từng phép đo. Thể tích đo được dao động ở giai
+đoạn cuối (phép đo lớn nhất ở ngày 45,39 nhưng phép đo cuối chỉ còn 7,2268), trong khi mô hình tất
+định chỉ mô tả một đường cong tăng đơn điệu; do đó phép đo lớn nhất được mô hình xem như một sai lệch
+dương so với xu hướng chung. Ngoài ra, sức chứa là một giá trị ngoại suy và phụ thuộc
+vào mô hình được chọn, dao động từ $\num{7.01}$ đến $\SI{7.68}{\milli\meter\cubed}$ giữa ba mô hình.
+
+\section{Nguyên nhân sai lệch tham số của PINN}
+\label{sec:pinn-nls}
+
+NLS chỉ tìm trong các đường cong là nghiệm chính xác của phương trình, với 2 hoặc 3 tham số. PINN
+tìm trong không gian của mạng nơ-ron với hơn $\num{5000}$ trọng số, và đường cong của nó chỉ bị phạt
+chứ không bị cấm khi lệch khỏi phương trình. Vì vậy đường cong của mạng có thể thay đổi theo từng điểm đo, kể cả theo
+sai số đo, và đạt sai số nhỏ hơn bất kỳ nghiệm nào của phương trình. Khi đó các tham số $k$, $C$
+được điều chỉnh để phương trình ``gần đúng'' với một đường cong đã khớp cả sai số đo, nên chúng có thể
+khác tham số của nghiệm khớp tốt nhất. Sức chứa $C$ ít bị ảnh hưởng hơn vì nó được quyết định bởi
+mức bão hòa, nơi có nhiều điểm đo; còn $k$ phụ thuộc vào đoạn tăng nhanh, nơi đường cong PINN uốn
+lượn nhiều nhất. Kết luận là sai số khớp nhỏ hơn không có nghĩa là ước lượng tham số tốt hơn.
+
+Dù vậy, PINN có một ưu điểm: phương pháp này không cần nghiệm giải tích, nên có thể áp dụng cho những mô hình
+phức tạp hơn mà phương pháp NLS dựa trên nghiệm giải tích không dùng được. Đúng như
+\textcite{pal2026} nhận định, với mô hình Gompertz vốn đã có nghiệm giải tích, bài toán V79 chỉ đóng
+vai trò kiểm chứng phương pháp.
+
+\section{Đối chiếu với kết quả của Pal và cộng sự}
+\label{sec:doichieu}
+
+\Cref{tab:doichieu} đặt các chỉ số của báo cáo cạnh các giá trị mà \textcite{pal2026} công bố.
+Mọi giá trị được tính trên thang chuẩn hóa; MSE muộn là MSE trên các điểm đo có $t \ge 30$ ngày
+(18 điểm).
+Tham số và MSE của Logistic và Montroll trùng nhau, cho thấy hai bên dùng cùng dữ liệu và cùng cách
+khớp. Với Gompertz, \textcite{pal2026} cố định $C = 1$ và ước lượng $V_0$, trong khi báo cáo cố định
+$V_0$ và ước lượng $C$; khi khớp lại theo đúng cách của bài báo, báo cáo thu được $k = 0{,}1018$ và
+MSE $\num{2.75e-3}$, trùng với giá trị công bố. Kết quả PINN Gompertz của hai bên gần nhau dù khác
+thư viện, cách áp điều kiện ban đầu và cách chia dữ liệu (\cref{tab:cauhinh}).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Đối chiếu chỉ số với Pal và cộng sự}
+  \label{tab:doichieu}
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}}
+    \toprule
+    Chỉ số & \textcite{pal2026} & Báo cáo này \\
+    \midrule
+    Logistic (NLS) & $k = 0{,}3001$; $C = 0{,}8652$; MSE $\num{4.3e-3}$ & $k = 0{,}3001$; $C = 0{,}8652$; MSE $\num{4.32e-3}$ \\
+    Montroll (NLS) & $k = 0{,}6815$; $C = 0{,}9171$; $\theta = 0{,}2042$; MSE $\num{1.9e-3}$ & như bên trái; MSE $\num{1.90e-3}$ \\
+    Gompertz (NLS) & $C = 1$ cố định; $k = 0{,}1018$; MSE $\num{2.7e-3}$ & $k = 0{,}1071$; $C = 0{,}9484$; MSE $\num{2.24e-3}$ \\
+    PINN Gompertz & $k = 0{,}132$; $C = 7{,}52$; RMSE $0{,}027$ & $k = 0{,}137$; $C_{\text{raw}} = 7{,}58$; RMSE $0{,}023$ \\
+    \addlinespace
+    MSE muộn, Gompertz & $\num{1.1e-3}$ & $\num{2.6e-3}$ (theo cách của bài báo: $\num{4.1e-3}$) \\
+    MSE muộn, Logistic & $\num{2.8e-3}$ & $\num{3.1e-3}$ \\
+    MSE muộn, Montroll & $\num{1.6e-3}$ & $\num{2.2e-3}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Riêng sai số ở giai đoạn muộn, báo cáo không tái lập được các giá trị của bài báo. Với chính các
+tham số được công bố, Gompertz không có sai số giai đoạn muộn nhỏ nhất mà đứng sau Montroll, kể cả
+khi tính theo đúng cách đặt bài toán của bài báo. Vì vậy nhận định của \textcite{pal2026} rằng
+Gompertz mô tả tốt nhất giai đoạn bão hòa chưa được kiểm chứng trên dữ liệu này. Ngoài ra, bài báo
+định nghĩa MAE và $R^2$ nhưng không báo cáo giá trị, nên báo cáo không so sánh hai chỉ số này.
+
+Tóm lại, kết quả của báo cáo phù hợp với \textcite{pal2026} về xu hướng chung, nhưng có một số điểm
+khác cần nêu rõ:
+\begin{itemize}
+  \item công thức điểm uốn của mô hình Montroll trong bài báo, $C\,\theta^{-1/\theta}$, cần được sửa
+        thành $C(1+\theta)^{-1/\theta}$ (\cref{sec:dinhtinh});
+  \item bài báo ước lượng trên dữ liệu đã chuẩn hóa (giá trị lớn nhất bằng 1) nhưng báo cáo
+        $\hat C = 7{,}52$, là giá trị chỉ phù hợp với thang gốc, nên nhiều khả năng đã được quy đổi
+        mà không ghi rõ;
+  \item các đường cong so sánh trong bảng 3 và hình 6 của bài báo được gọi là ``PINN'', nhưng thực
+        chất là kết quả khớp nghiệm giải tích bằng \texttt{curve\_fit}; các tham số Logistic và
+        Montroll trong bảng 3 trùng với kết quả NLS của báo cáo tới bốn chữ số;
+  \item bài báo xem Gompertz là mô hình phù hợp nhất, trong khi theo AICc trên cùng dữ liệu,
+        Montroll được ưu tiên hơn.
+\end{itemize}
+
+\section{Hạn chế của nghiên cứu}
+\label{sec:hanche}
+
+Nghiên cứu có một số hạn chế cần lưu ý. Thứ nhất, mọi kết luận dựa trên dữ liệu của một khối cầu
+duy nhất với 45 phép đo, nên chưa phản ánh được sự khác biệt giữa các khối cầu. Thứ hai, phương pháp
+NLS, sai số chuẩn và mô phỏng Monte Carlo đều giả định sai số đo độc lập và có cùng độ lớn tại mọi
+thời điểm; trong khi đó, phần dư ở giai đoạn đầu nhỏ hơn rõ rệt so với giai đoạn bão hòa
+(\cref{fig:nls}), nên giả định này chỉ đúng gần đúng. Thứ ba, các khoảng bất định được tính dựa trên
+xấp xỉ chuẩn của phân phối tham số, vốn chỉ chính xác khi nghiệm phụ thuộc gần tuyến tính vào tham
+số trong vùng lân cận của ước lượng. Thứ tư, PINN được chạy với một cấu hình duy nhất ($\lambda = 1$,
+một hạt giống ngẫu nhiên), và cấu hình cho Logistic, Montroll dùng nguyên cấu hình của Gompertz.
+Cuối cùng, ba mô hình chỉ mô tả hình dạng đường cong tăng trưởng, không mô tả trực tiếp cấu trúc bên
+trong khối cầu như lớp tế bào phân chia hay lõi hoại tử.
+
+% =====================================================================
+\chapter{Kết luận}
+\label{ch:ketluan}
+
+Báo cáo đã mô hình hóa sự tăng trưởng thể tích của khối cầu đa bào V79. Xuất phát từ đặc điểm sinh
+học của khối cầu, rằng dinh dưỡng chỉ đi vào qua bề mặt nên khối cầu lớn chậm dần rồi dừng, báo cáo
+chỉ ra sự bất hợp lý của mô hình tăng trưởng mũ và xây dựng ba mô hình Gompertz, Logistic và
+Montroll. Cả ba mô hình đều có sức chứa là điểm cân bằng ổn định và có đường cong hình chữ S với một
+điểm uốn.
+
+Trên 45 phép đo, mô hình Montroll mô tả dữ liệu tốt nhất theo AICc, Gompertz đứng thứ hai, còn
+Logistic không phù hợp. Sức chứa ước lượng vào khoảng $7{,}4$--$\SI{7.7}{\milli\meter\cubed}$ với hai mô hình
+phù hợp, và khối cầu tăng nhanh nhất vào khoảng ngày thứ 17. Mô phỏng Monte Carlo cho thấy các đặc
+trưng này được xác định với sai lệch chỉ vài ngày ở cả Gompertz và Montroll, dù với Montroll dữ liệu
+chỉ xác định được tích $k\theta$ chứ không tách được riêng $k$ và $\theta$. Phân tích độ nhạy cho thấy
+ở cả ba mô hình, $k$ chi phối giai đoạn tăng nhanh còn $C$ chi phối giai đoạn bão hòa, với ranh giới
+vào khoảng ngày 27--28.
+
+PINN theo khung của \textcite{pal2026} cho kết quả Gompertz gần với giá trị công bố. So với phương
+pháp bình phương tối thiểu, PINN khớp dữ liệu sát hơn nhưng khớp cả sai số đo, và hằng số tốc độ
+của nó lệch khoảng $\SI{28}{\percent}$ so với NLS. Vì sai số của PINN được tính trên chính dữ liệu huấn luyện và chưa có giá trị tham số chuẩn để đối
+chiếu, báo cáo chưa thể kết luận phương pháp nào ước lượng tham số chính xác hơn. Với các mô hình đã
+có nghiệm giải tích, NLS có lợi thế về tính đơn giản, khả năng diễn giải và việc chỉ tìm trong họ
+nghiệm của phương trình; ưu thế của PINN nằm ở các mô hình không có nghiệm giải tích.
+
+Các hướng phát triển tiếp theo gồm: sử dụng dữ liệu của nhiều khối cầu; thử nhiều cấu hình PINN
+(nhiều giá trị $\lambda$ và hạt giống ngẫu nhiên) để đánh giá độ ổn định của ước lượng; và mở rộng
+mô hình để mô tả sự dao động của dữ liệu đo, chẳng hạn bằng cách thêm yếu tố ngẫu nhiên của môi
+trường nuôi cấy.
+
+% =====================================================================
+\chapter*{Dữ liệu và mã nguồn}
+\addcontentsline{toc}{chapter}{Dữ liệu và mã nguồn}
+
+\section*{Dữ liệu}
+Dữ liệu tăng trưởng V79 lấy từ bảng số liệu trong \textcite{rodrigues2024}, có nguồn gốc từ
+\textcite{marusic1994}, gồm 45 cặp (thời gian, thể tích).
+
+\section*{Mã nguồn}
+Mã nguồn sinh kết quả và hình của báo cáo được lưu tại địa chỉ
+\begin{center}
+  \expandafter\url\expandafter{\linkgithub}
+\end{center}
+Cấu hình tính toán ghi ở Phụ lục~\ref{app:cauhinh}.
+
+% =====================================================================
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+
+% =====================================================================
+\appendix
+
+\chapter{Cấu hình tính toán}
+\label{app:cauhinh}
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  Mục & Giá trị \\
+  \midrule
+  Ngôn ngữ            & Python 3.11.9 \\
+  Thư viện NLS        & SciPy 1.17.1, hàm \texttt{curve\_fit} \\
+  Thư viện PINN       & DeepXDE 1.15.0, backend PyTorch 2.12.0 (CPU) \\
+  Hạt giống ngẫu nhiên& $0$ \\
+  Kiến trúc mạng      & FNN $1\!-\!50\!-\!50\!-\!50\!-\!1$, tanh, Glorot normal \\
+  Điểm collocation    & 50 điểm trong miền + neo tại 45 thời điểm đo \\
+  Tối ưu              & Adam, $\num{30000}$ vòng, $\mathrm{lr} = 10^{-3}$, $\lambda = 1$ \\
+  Lệnh chạy           & \texttt{python code/pinn\_v79.py 1} \\
+  Thời gian chạy      & 443 giây (toàn bộ tệp lệnh, CPU) \\
+  Cấu hình máy        & Intel Core i5-8300H (2,3 GHz), RAM 8 GB \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

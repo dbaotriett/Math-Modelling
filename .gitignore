@@ -1,0 +1,28 @@
+# Tai lieu tham khao (ban quyen cua nha xuat ban)
+tailieu/
+
+# Cau hinh may ca nhan
+.claude/
+desktop.ini
+__pycache__/
+*.pyc
+
+# Tep trung gian LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Ghi chu noi bo
+bao_cao/nhat_ky_v4.md
+bao_cao/doi_chieu_tai_lieu.md

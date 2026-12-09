@@ -1,0 +1,9 @@
+Logistic [0.3001 0.8652] MSE 4.32e-03 late 3.14e-03 n_late 18
+Gompertz [0.1071 0.9484] MSE 2.24e-03 late 2.59e-03 n_late 18
+Montroll [0.6815 0.9171 0.2042] MSE 1.90e-03 late 2.21e-03 n_late 18
+Gompertz kieu Pal (C=1) [0.0019 0.1018] MSE 2.75e-03 late 4.09e-03
+--- nguong t_goc>=30 (t'>=26.54)
+Logistic late 5.01e-03 n 22
+Gompertz late 3.25e-03 n 22
+Montroll late 2.97e-03 n 22
+Gompertz-Pal late 4.40e-03
