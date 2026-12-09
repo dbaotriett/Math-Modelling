@@ -29,12 +29,33 @@ Báo cáo: [`bao_cao/bao_cao_v7.pdf`](bao_cao/bao_cao_v7.pdf)
 
 ## Cấu trúc
 
-| Thư mục | Nội dung |
-|---|---|
-| `bao_cao/` | Mã LaTeX, tài liệu tham khảo (`tailieu.bib`), hình và bản PDF của báo cáo |
-| `code/` | Mã Python sinh kết quả và hình |
-| `data/` | Dữ liệu đầu vào |
-| `ketqua/` | Kết quả tính toán (CSV) |
+```
+Math-Modelling/
+├── bao_cao/
+│   ├── bao_cao_v7.pdf            # báo cáo
+│   ├── bao_cao_v7.tex            # mã LaTeX
+│   ├── tailieu.bib               # tài liệu tham khảo
+│   └── figures/                  # hình trong báo cáo
+├── code/
+│   ├── pinn_v79.py               # NLS và PINN
+│   ├── montroll_ktheta.py        # bất định Montroll theo k.theta
+│   ├── lan_truyen_bat_dinh.py    # lan truyền bất định Monte Carlo
+│   ├── pinn_loss_cuoi.py         # hàm mất mát cuối của PINN
+│   ├── doi_chieu_pal.py          # đối chiếu với Pal và cộng sự
+│   ├── ve_hinh.py                # hình dữ liệu, NLS, PINN, hàm mất mát
+│   ├── ve_hinh_v7.py             # hình phân tích định tính
+│   ├── do_nhay_3_mo_hinh.py      # hình độ nhạy
+│   ├── dai_bat_dinh.py           # hình dải bất định
+│   └── ve_phan_tan_bao_cao.py    # hình phân tán tham số
+├── data/
+│   └── v79_spheroid_data.csv     # 45 phép đo thể tích
+├── ketqua/
+│   ├── results/                  # tham số, đường cong, hàm mất mát
+│   ├── bat_dinh/                 # bất định và độ nhạy
+│   └── doi_chieu_pal/            # kết quả đối chiếu
+├── requirements.txt
+└── README.md
+```
 
 ## Chạy lại
 
