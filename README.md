@@ -32,10 +32,7 @@ Báo cáo: [`bao_cao/bao_cao_v7.pdf`](bao_cao/bao_cao_v7.pdf)
 ```
 Math-Modelling/
 ├── bao_cao/
-│   ├── bao_cao_v7.pdf            # báo cáo
-│   ├── bao_cao_v7.tex            # mã LaTeX
-│   ├── tailieu.bib               # tài liệu tham khảo
-│   └── figures/                  # hình trong báo cáo
+│   └── bao_cao_v7.pdf            # báo cáo
 ├── code/
 │   ├── pinn_v79.py               # NLS và PINN
 │   ├── montroll_ktheta.py        # bất định Montroll theo k.theta
@@ -71,10 +68,4 @@ python code/ve_hinh_v7.py            # hình phân tích định tính
 python code/do_nhay_3_mo_hinh.py     # hình độ nhạy
 python code/dai_bat_dinh.py          # hình dải bất định
 python code/ve_phan_tan_bao_cao.py   # hình phân tán tham số
-```
-
-Biên dịch báo cáo bằng XeLaTeX + Biber (trong `bao_cao/`):
-
-```
-latexmk -xelatex bao_cao_v7.tex
 ```

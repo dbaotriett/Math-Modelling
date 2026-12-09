@@ -35,3 +35,6 @@ code/ve_hinh_slide.py
 !bao_cao/figures/logo_khtn.png
 bao_cao/figures/h2_quan_sat_v7.*
 bao_cao/figures/h3_gia_thiet_v7.*
+*.tex
+bao_cao/tailieu.bib
+bao_cao/figures/
