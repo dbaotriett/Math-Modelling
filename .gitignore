@@ -26,3 +26,12 @@ __pycache__/
 # Ghi chu noi bo
 bao_cao/nhat_ky_v4.md
 bao_cao/doi_chieu_tai_lieu.md
+
+# Chi giu bao cao: bo slide va anh PNG
+bao_cao/slides_v10.*
+bao_cao/figures/slide/
+code/ve_hinh_slide.py
+*.png
+!bao_cao/figures/logo_khtn.png
+bao_cao/figures/h2_quan_sat_v7.*
+bao_cao/figures/h3_gia_thiet_v7.*
