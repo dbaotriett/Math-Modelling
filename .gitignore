@@ -7,13 +7,25 @@ desktop.ini
 __pycache__/
 *.pyc
 
-# Thu muc lam viec LaTeX va ban nop
-bao_cao/
-nop_bai/
-
-# Hinh sinh ra khi chay code
+# Ma nguon LaTeX va hinh: chi giu tren may
+*.tex
+*.bib
 docs/figures/
 *.png
 
-# Ket qua khong dung trong bao cao
-results/fit/bang_ngoai_mau.csv
+# Tep trung gian LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
