@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 from scipy.optimize import curve_fit
 
-OUT = "bao_cao/figures"
+OUT = "docs/figures/report"
 W = 5.9
 
 plt.rcParams.update({
@@ -33,7 +33,7 @@ XT = r"Thời gian $t$ (ngày)"
 import os
 
 KY_V = os.environ.get("KYHIEU") == "V"
-SUF = "_v7" if KY_V else ""
+SUF = ""
 YP = r"Thể tích chuẩn hóa $V$" if KY_V else r"Thể tích chuẩn hóa $p$"
 RES = r"Phần dư $V_i - V(t_i)$" if KY_V else r"Phần dư $p-\hat p$"
 
@@ -95,7 +95,7 @@ save(fig, "h1_du_lieu")
 n0 = 10
 b, a0 = np.polyfit(t[:n0], np.log(p[:n0]), 1)
 print(f"h2: mu 10 diem dau = {b:.4f}/ngay, nhan doi {np.log(2) / b:.2f} ngay")
-mt = pd.read_csv("ketqua/results/mu_thuc_nghiem.csv")
+mt = pd.read_csv("results/fit/mu_thuc_nghiem.csv")
 qg = np.linspace(0.004, 0.95, 400)
 fig, ax = plt.subplots(1, 2, figsize=(W, 2.5))
 ax[0].plot(t, np.log(p), **DATA)
@@ -170,7 +170,7 @@ for a, s in zip(ax, "ab"):
 fig.tight_layout()
 save(fig, "h4_nls")
 
-cc = pd.read_csv("ketqua/results/curves.csv")
+cc = pd.read_csv("results/fit/curves.csv")
 fig, ax = plt.subplots(1, 3, figsize=(W, 2.3), sharey=True)
 for a, m in zip(ax, MODELS):
     a.plot(t, p, label="Dữ liệu", **DATA)
@@ -190,7 +190,7 @@ for a, s in zip(ax, "abc"):
 fig.tight_layout()
 save(fig, "h5_pinn_nls")
 
-L = pd.read_csv("ketqua/results/loss_gompertz.csv")
+L = pd.read_csv("results/fit/loss_gompertz.csv")
 fig, ax = plt.subplots(figsize=(W * 0.55, 2.3))
 ax.semilogy(L.step, L.loss_data, color=XANH if KY_V else K, ls="-", marker="o", ms=3, mfc="white", mew=0.6,
             label=r"$L_{\mathrm{data}}$" if KY_V else r"$\mathcal{L}_{\mathrm{data}}$")

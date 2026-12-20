@@ -49,7 +49,7 @@ leg = fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0))
 leg.legend_handles[0].set_sizes([15])
 leg.legend_handles[0].set_alpha(1)
 for ext in ("pdf", "png"):
-    fig.savefig(f"bao_cao/figures/h9_phan_tan_v7.{ext}")
+    fig.savefig(f"docs/figures/report/h9_phan_tan.{ext}")
 plt.close(fig)
 
 log = lambda tt, k, C: C / (1 + (C / V0 - 1) * np.exp(-k * tt))
@@ -72,7 +72,7 @@ leg = fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0))
 leg.legend_handles[0].set_sizes([15])
 leg.legend_handles[0].set_alpha(1)
 for ext in ("pdf", "png"):
-    fig.savefig(f"bao_cao/figures/h10_phan_tan_LG_v7.{ext}")
+    fig.savefig(f"docs/figures/report/h10_phan_tan_LG.{ext}")
 plt.close(fig)
 
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "mathtext.rm": "Arial",
@@ -87,6 +87,6 @@ for (i, j, xi, yj), ten in zip(CAP, ["kC", "ktheta", "Ctheta"]):
     ax.set(xlabel=f"${xi}$", ylabel=f"${yj}$")
     ax.xaxis.set_major_formatter(phay)
     ax.yaxis.set_major_formatter(phay)
-    fig.savefig(f"bao_cao/figures/slide/s_pt_{ten}.pdf")
+    fig.savefig(f"docs/figures/slides/s_pt_{ten}.pdf")
     plt.close(fig)
 print("xong")

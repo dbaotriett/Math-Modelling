@@ -35,7 +35,7 @@ for nm, f, p0 in [("Gompertz", gom, [0.1, 1]), ("Montroll", mon, [0.5, 1, 0.5])]
         est = dai_luong(nm, p)[j]
         print(f"  {ten:6s} = {est:7.3f}   khoang 95% [{lo[j]:.3f}; {hi[j]:.3f}]")
         rows.append(dict(mo_hinh=nm, dai_luong=ten, uoc_luong=est, q025=lo[j], q975=hi[j], so_mau=int(ok.sum())))
-pd.DataFrame(rows).to_csv("ketqua/bat_dinh/lan_truyen_bat_dinh.csv", index=False)
+pd.DataFrame(rows).to_csv("results/uncertainty/lan_truyen_bat_dinh.csv", index=False)
 
 import matplotlib
 matplotlib.use("Agg")
@@ -69,7 +69,7 @@ for ax, (nm, f, p0) in zip(axs, [("Logistic", log, [0.3, 1]), ("Gompertz", gom, 
 axs[0].set_ylabel("Thể tích chuẩn hóa $V$")
 axs[0].legend(frameon=False, loc="upper left")
 fig.tight_layout()
-fig.savefig("ketqua/bat_dinh/h_dai_bat_dinh_nls.png", dpi=200)
+fig.savefig("results/uncertainty/h_dai_bat_dinh_nls.png", dpi=200)
 B = pd.DataFrame(bang)
-B.to_csv("ketqua/bat_dinh/dai_bat_dinh_nls.csv", index=False)
+B.to_csv("results/uncertainty/dai_bat_dinh_nls.csv", index=False)
 print(B.round(4).to_string(index=False))

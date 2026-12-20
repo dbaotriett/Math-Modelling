@@ -14,7 +14,7 @@ from scipy.optimize import curve_fit
 dde.config.set_random_seed(0)
 W_PHYS = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
 LOG_RES = len(sys.argv) > 2 and sys.argv[2] == "log"
-OUT = ("ketqua/results_log" if LOG_RES else "ketqua/results") + ("" if W_PHYS == 1 else f"_w{W_PHYS:g}")
+OUT = ("results/fit_log" if LOG_RES else "results/fit") + ("" if W_PHYS == 1 else f"_w{W_PHYS:g}")
 os.makedirs(OUT, exist_ok=True)
 
 d = pd.read_csv("data/v79_spheroid_data.csv")
@@ -98,22 +98,6 @@ for name in ["Gompertz", "Logistic", "Montroll"]:
     rows.append({"method": f"NLS {name}", **par, "C_goc": par["C"] * VMAX,
                  **metrics(g(t, *q)), "AICc": aicc(g(t, *q), len(q))})
 
-print("\n===== NN thuan du lieu =====", flush=True)
-torch.manual_seed(0)
-nn = torch.nn.Sequential(torch.nn.Linear(1, 50), torch.nn.Tanh(), torch.nn.Linear(50, 50), torch.nn.Tanh(),
-                         torch.nn.Linear(50, 50), torch.nn.Tanh(), torch.nn.Linear(50, 1), torch.nn.Sigmoid())
-tt = torch.tensor(t[:, None] / T, dtype=torch.float32)
-pt = torch.tensor(p[:, None], dtype=torch.float32)
-opt = torch.optim.Adam(nn.parameters(), lr=1e-3)
-for _ in range(5000):
-    opt.zero_grad()
-    loss = torch.mean((nn(tt) - pt) ** 2)
-    loss.backward()
-    opt.step()
-with torch.no_grad():
-    curves["NN thuan du lieu"] = nn(torch.tensor(tg[:, None] / T, dtype=torch.float32)).numpy().ravel()
-    rows.append({"method": "NN thuan du lieu", **metrics(nn(tt).numpy().ravel())})
-
 res = pd.DataFrame(rows)
 res.to_csv(f"{OUT}/results.csv", index=False)
 pd.set_option("display.width", 220)
@@ -141,8 +125,7 @@ plt.tight_layout(); plt.savefig(f"{OUT}/fig_loss_gompertz.png", dpi=150)
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.2))
 for a, log in zip(ax, [False, True]):
     a.plot(t, p, "ko", ms=4, label="data")
-    for key, st in [("PINN Gompertz", "r-"), ("PINN Logistic", "g-"), ("PINN Montroll", "b-"),
-                    ("NN thuan du lieu", "m--")]:
+    for key, st in [("PINN Gompertz", "r-"), ("PINN Logistic", "g-"), ("PINN Montroll", "b-")]:
         a.plot(tg, curves[key], st, label=key)
     a.set_xlabel("t (ngay)"); a.grid(alpha=.3)
     a.set_title("thang log" if log else "thang tuyen tinh")

@@ -31,4 +31,4 @@ for ten, f, p0, doi in [("(k, C, theta)", mon, [0.5, 1, 0.5], lambda s: s),
         print(f"   {nm}: {dai_luong(*doi(p))[j]:.2f}  [{lo[j]:.2f}; {hi[j]:.2f}]")
         rows.append(dict(tham_so_hoa=ten, dai_luong=nm, uoc_luong=dai_luong(*doi(p))[j], q025=lo[j], q975=hi[j],
                          rss_gt2=np.mean(R > 2)))
-pd.DataFrame(rows).to_csv("ketqua/bat_dinh/montroll_ktheta.csv", index=False)
+pd.DataFrame(rows).to_csv("results/uncertainty/montroll_ktheta.csv", index=False)

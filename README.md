@@ -1,71 +1,91 @@
 # Mô hình hóa sự tăng trưởng thể tích khối cầu đa bào V79
 
-Báo cáo học phần Các mô hình toán ứng dụng 2 (MAT3334), Khoa Toán – Cơ – Tin học,
+Bài thu hoạch học phần Các mô hình toán ứng dụng 2 (MAT3334), Khoa Toán – Cơ – Tin học,
 Trường Đại học Khoa học Tự nhiên, ĐHQGHN.
 
-Báo cáo: [`bao_cao/bao_cao_v7.pdf`](bao_cao/bao_cao_v7.pdf)
+Sinh viên: Đinh Bảo Triết – 23000164. Giảng viên: TS. Nguyễn Trọng Hiếu.
 
-## Nội dung
-
-- Dữ liệu: 45 phép đo thể tích một khối cầu đa bào V79 (`data/v79_spheroid_data.csv`).
-- Mô hình: Gompertz, Logistic, Montroll.
-- Ước lượng tham số: bình phương tối thiểu phi tuyến (NLS) và mạng nơ-ron tích hợp thông tin
-  vật lý (PINN, DeepXDE); chọn mô hình theo AICc.
-- Phân tích độ bất định (Monte Carlo) và phân tích độ nhạy.
-
-## Kết quả chính
-
-| Mô hình | $k$ | $C$ (mm³) | AICc |
-|---|---|---|---|
-| Logistic | 0,3001 | 7,01 | −238,4 |
-| Gompertz | 0,1071 | 7,68 | −268,0 |
-| Montroll | 0,6815 | 7,43 | −273,0 |
-
-- Montroll mô tả dữ liệu tốt nhất theo AICc, Gompertz thứ hai, Logistic không phù hợp.
-- Khối cầu tăng nhanh nhất vào khoảng ngày thứ 17.
-- Với Montroll, dữ liệu chỉ xác định được tích $k\theta$.
-- PINN khớp dữ liệu huấn luyện sát hơn NLS nhưng khớp cả sai số đo; hằng số tốc độ lệch
-  khoảng 28% so với NLS.
+Báo cáo: [`docs/report.pdf`](docs/report.pdf). Slide: [`docs/slides.pdf`](docs/slides.pdf).
 
 ## Cấu trúc
 
 ```
 Math-Modelling/
-├── bao_cao/
-│   └── bao_cao_v7.pdf            # báo cáo
+├── docs/
+│   ├── report.pdf                    # báo cáo
+│   └── slides.pdf                    # slide
 ├── code/
-│   ├── pinn_v79.py               # NLS và PINN
-│   ├── montroll_ktheta.py        # bất định Montroll theo k.theta
-│   ├── lan_truyen_bat_dinh.py    # lan truyền bất định Monte Carlo
-│   ├── pinn_loss_cuoi.py         # hàm mất mát cuối của PINN
-│   ├── doi_chieu_pal.py          # đối chiếu với Pal và cộng sự
-│   ├── ve_hinh.py                # hình dữ liệu, NLS, PINN, hàm mất mát
-│   ├── ve_hinh_v7.py             # hình phân tích định tính
-│   ├── do_nhay_3_mo_hinh.py      # hình độ nhạy
-│   ├── dai_bat_dinh.py           # hình dải bất định
-│   └── ve_phan_tan_bao_cao.py    # hình phân tán tham số
+│   ├── fit_nls_pinn.py               # NLS và PINN
+│   ├── montroll_ktheta_uncertainty.py  # bất định Montroll theo k.theta
+│   ├── uncertainty_propagation.py    # lan truyền bất định Monte Carlo
+│   ├── pinn_final_loss.py            # hàm mất mát cuối của PINN
+│   ├── compare_pal.py                # đối chiếu với Pal và cộng sự
+│   ├── plot_figures.py               # hình dữ liệu, NLS, PINN, hàm mất mát
+│   ├── plot_qualitative.py           # hình phân tích định tính
+│   ├── plot_sensitivity.py           # hình độ nhạy
+│   ├── plot_uncertainty_band.py      # hình dải bất định
+│   ├── plot_parameter_scatter.py     # hình phân tán tham số
+│   └── plot_slide_figures.py         # hình của slide
 ├── data/
-│   └── v79_spheroid_data.csv     # 45 phép đo thể tích
-├── ketqua/
-│   ├── results/                  # tham số, đường cong, hàm mất mát
-│   ├── bat_dinh/                 # bất định và độ nhạy
-│   └── doi_chieu_pal/            # kết quả đối chiếu
+│   └── v79_spheroid_data.csv         # 45 phép đo thể tích
+├── results/                          # xem mô tả từng file ở mục Kết quả
+│   ├── fit/
+│   ├── uncertainty/
+│   └── pal_comparison/
 ├── requirements.txt
 └── README.md
 ```
 
-## Chạy lại
+## Kết quả
 
-Cài thư viện và chạy từ thư mục gốc:
+Như trong báo cáo, thời gian (ngày) được dời gốc về phép đo đầu tiên ($t - 3{,}46$) và thể tích
+được chia cho giá trị lớn nhất $V_{\max} = 8{,}0993$ mm³; cột có hậu tố `_goc`/`_raw` là giá trị
+trên thang gốc (mm³). Khoảng tin cậy là khoảng 95%.
+
+**`results/fit/`** – ước lượng tham số
+
+| File | Nội dung |
+|---|---|
+| `bang1_tham_so.csv` | Tham số NLS của ba mô hình: $k$, $C$, $\theta$ kèm sai số chuẩn, sức chứa gốc, RSS, AICc, chênh lệch AICc (Bảng 4.1 của báo cáo) |
+| `results.csv` | So sánh NLS và PINN ($\lambda = 1$): tham số, MSE toàn bộ, MSE muộn, RMSE, MAE, $R^2$, độ lệch so với nghiệm ODE, AICc |
+| `pinn_loss_cuoi.csv` | Giá trị cuối của $L_{\text{data}}$, $L_{\text{phys}}$ và tham số của ba PINN |
+| `loss_gompertz.csv` | Lịch sử $L_{\text{phys}}$, $L_{\text{data}}$ theo số bước huấn luyện của PINN Gompertz |
+| `curves.csv` | Đường cong NLS và PINN của ba mô hình trên lưới 400 điểm thời gian |
+| `mu_thuc_nghiem.csv` | Tốc độ tăng trưởng riêng thực nghiệm $\mu$ tại từng thời điểm đo |
+| `bang_dai_luong_sinh_hoc.csv` | Đại lượng sinh học từ Gompertz kèm khoảng tin cậy: $r_0$, thời gian nhân đôi, $1/k$, thời điểm và thể tích tại điểm uốn, $t_{90}$, sức chứa gốc (Bảng 5.1) |
+
+**`results/uncertainty/`** – độ bất định và độ nhạy
+
+| File | Nội dung |
+|---|---|
+| `lan_truyen_bat_dinh.csv` | Lan truyền bất định Monte Carlo (10 000 mẫu) cho Gompertz và Montroll: $r_0$, thời điểm uốn, $t_{90}$, sức chứa gốc |
+| `montroll_ktheta.csv` | Khoảng tin cậy của Montroll theo hai cách tham số hóa $(k, C, \theta)$ và $(k\theta, C, \theta)$ |
+| `dai_bat_dinh_nls.csv` | Dải bất định của đường cong NLS: độ rộng trung bình, lớn nhất, cuối, tỉ lệ điểm đo nằm trong dải |
+| `do_nhay_3_mo_hinh.csv` | Độ nhạy tương đối theo từng tham số: giá trị lớn nhất, thời điểm đạt, giá trị cuối |
+
+**`results/pal_comparison/`**
+
+| File | Nội dung |
+|---|---|
+| `ket_qua.txt` | Đối chiếu với Pal và cộng sự: tham số, MSE toàn bộ và MSE muộn của ba mô hình và của Gompertz kiểu Pal ($C = 1$) |
+
+`bang1_tham_so.csv` và `bang_dai_luong_sinh_hoc.csv` là bảng tổng hợp, không có script tương ứng trong `code/`.
+
+## Chạy lại code
+
+Chạy từ thư mục gốc (thư mục chứa file này), PowerShell:
 
 ```
 pip install -r requirements.txt
-python code/pinn_v79.py 1            # NLS và PINN (lambda = 1)
-python code/montroll_ktheta.py       # khoảng bất định Montroll theo k.theta
-python code/lan_truyen_bat_dinh.py   # lan truyền bất định Monte Carlo
-python code/ve_hinh.py               # hình dữ liệu, NLS, PINN, hàm mất mát
-python code/ve_hinh_v7.py            # hình phân tích định tính
-python code/do_nhay_3_mo_hinh.py     # hình độ nhạy
-python code/dai_bat_dinh.py          # hình dải bất định
-python code/ve_phan_tan_bao_cao.py   # hình phân tán tham số
+New-Item -ItemType Directory -Force docs/figures/report, docs/figures/slides
+python code/fit_nls_pinn.py 1            # NLS và PINN (lambda = 1)
+python code/montroll_ktheta_uncertainty.py
+python code/uncertainty_propagation.py
+python code/compare_pal.py > results/pal_comparison/ket_qua.txt
+$env:KYHIEU = "V"; python code/plot_figures.py
+python code/plot_qualitative.py
+python code/plot_sensitivity.py
+python code/plot_uncertainty_band.py
+python code/plot_parameter_scatter.py
+python code/plot_slide_figures.py
 ```

@@ -57,7 +57,7 @@ for n_, (ax, (nm, f, p0, ten)) in enumerate(zip(axs, [
 axs[0].set_ylabel("Độ nhạy tương đối")
 fig.tight_layout(w_pad=0.6)
 for ext in ("pdf", "png"):
-    fig.savefig(f"bao_cao/figures/h7_do_nhay_v7.{ext}")
+    fig.savefig(f"docs/figures/report/h7_do_nhay.{ext}")
 B = pd.DataFrame(rows)
-B.to_csv("ketqua/bat_dinh/do_nhay_3_mo_hinh.csv", index=False)
+B.to_csv("results/uncertainty/do_nhay_3_mo_hinh.csv", index=False)
 print(B.round(3).to_string(index=False))
