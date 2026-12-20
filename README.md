@@ -3,7 +3,7 @@
 Bài thu hoạch học phần **Các mô hình toán ứng dụng 2 (MAT3334)**, Khoa Toán – Cơ – Tin học,
 Trường Đại học Khoa học Tự nhiên, ĐHQGHN.
 
-Sinh viên: Đinh Bảo Triết – 23000164 · Giảng viên: TS. Nguyễn Trọng Hiếu
+Sinh viên: Đinh Bảo Triết · GVHD: TS. Nguyễn Trọng Hiếu
 
 Báo cáo: [docs/report.pdf](docs/report.pdf) · Slide: [docs/slides.pdf](docs/slides.pdf)
 
